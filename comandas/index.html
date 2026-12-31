@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="real">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Nissi Beach · Comandas y caja</title>
+<meta name="claude:search" content="App de comandas y caja para un club de playa: los meseros abren cuentas por nombre del cliente, envían pedidos a cocina y barra, cobran en efectivo, dólares, datáfono o transferencia, y la dueña ve ventas, gastos, nómina y utilidad. Funciona desde el celular, sin internet, y guarda todo en el teléfono. Se parece a un punto de venta o sistema POS de restaurante.">
+<meta name="theme-color" content="#06235D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06235D;--royal:#1461C2;--sun:#FFEB00;--lime:#65B72C;--bg:#fff;--soft:#EEF3FB;--line:#D6DFEC;--ink:#0B1A33;--mut:#4F5D73;--red:#C0262D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:26px}h3{font-size:21px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;background:var(--royal);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line)}
+button.ok{background:var(--lime);color:#fff}
+button.warn{background:var(--sun);color:var(--navy)}
+button.del{background:#fff;color:var(--red);border:2px solid #F0C9CB}
+button.lnk{background:none;color:var(--royal);padding:6px 4px;min-height:36px}
+button[disabled]{opacity:.45}
+input,select,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:var(--mut)}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:24px;color:#fff;flex:1}
+.top .who{font-size:13px;opacity:.9}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.14);color:#fff}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);display:inline-block}
+.dot.p{background:var(--sun)}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 110px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1;max-width:160px;background:none;color:var(--mut);font-size:13px;padding:8px 2px;border-radius:10px}
+.nav button.on{background:var(--soft);color:var(--navy);font-weight:700}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>.grow{flex:1}
+.between{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mut{color:var(--mut);font-size:14px}
+.big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:34px;line-height:1}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--soft);color:var(--navy)}
+.tag.y{background:var(--sun);color:var(--navy)}.tag.g{background:#E3F4D8;color:#2E6A10}.tag.b{background:#DCE8FA;color:var(--royal)}.tag.r{background:#FBE3E4;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi .mut{font-size:13px}
+.kpi.hi{background:var(--navy);color:#fff;border-color:var(--navy)}.kpi.hi .mut{color:#C9D6EE}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.hero .mut{color:#C9D6EE}
+.hero h2{color:#fff}
+.sect{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right}
+.it{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.it.x{text-decoration:line-through;color:var(--mut)}
+.note{font-size:13.5px;color:#8A6500;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)!important}}
+.colh{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;padding:6px 2px}
+.tk{border-left:6px solid var(--royal)}
+.tk.nueva{border-left-color:var(--sun)}.tk.lista{border-left-color:var(--lime)}
+.flash{animation:fl 1.2s 3}@keyframes fl{50%{background:#FFF7A8}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.chips button{flex:none;background:#fff;color:var(--navy);border:2px solid var(--line);min-height:40px;padding:6px 14px;border-radius:999px;font-size:14.5px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pick{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pick .nm{flex:1}
+.pick .q{min-width:28px;text-align:center;font-weight:700;font-size:18px}
+.pick button{min-width:44px;padding:6px 0}
+.pick.has .nm b{color:var(--royal)}
+#sheet[hidden]{display:none}
+.shb{position:fixed;inset:0;background:rgba(6,35,93,.45);z-index:20}
+.sh{position:fixed;z-index:21;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.sh .foot{position:sticky;bottom:-18px;background:#fff;padding:12px 0 4px;margin-top:12px;border-top:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.seg button.on{border-color:var(--royal);background:#DCE8FA}
+.bars .b{display:grid;grid-template-columns:46px minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
+.bars .t{height:18px;background:var(--soft);border-radius:6px;overflow:hidden;position:relative}
+.bars .t i{position:absolute;left:0;top:0;bottom:0;background:var(--royal);border-radius:6px}
+.bars .t i.u{background:var(--lime);top:6px;bottom:6px}
+.login{min-height:100vh;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+.login .box{max-width:520px;width:100%}
+.login h1{font-size:46px;color:#fff}
+.login .sun{color:var(--sun)}
+.login button{width:100%;margin-top:10px;text-align:left;display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--navy);font-size:17px}
+.login button span{font-size:13px;color:var(--mut);font-weight:500}
+.demo{font-size:13px;background:var(--sun);color:var(--navy);padding:8px 12px;border-radius:10px;margin:14px 0;font-weight:600}
+.empty{color:var(--mut);text-align:center;padding:26px 10px}
+.right{text-align:right}
+/* Pantallas sencillas para meseros y cocina */
+.mega{width:100%;min-height:68px;font-size:21px;border-radius:16px;font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:10px}
+.tile{position:relative;min-height:88px;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:16px;text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;font-size:16.5px;line-height:1.2}
+.tile small{color:var(--mut);font-weight:500;font-size:14px}
+.tile.has{border-color:var(--royal);background:#EAF1FD}
+.tile .n{position:absolute;top:-8px;right:-6px;background:var(--royal);color:#fff;border-radius:999px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.tile.cli{min-height:96px}
+.tile.cli b{font-family:"Barlow Condensed",sans-serif;font-size:24px}
+.sum{position:sticky;bottom:-18px;background:#fff;border-top:2px solid var(--line);margin:14px -18px -18px;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+.sum .l{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:16.5px}
+.sum .l span{flex:1}
+.sum .l button{min-height:40px;min-width:44px;padding:4px 10px}
+.listo{background:#E3F4D8;border:2px solid var(--lime);border-radius:16px;padding:14px;margin-bottom:14px}
+.listo h3{color:#2E6A10}
+.kc{border-left:8px solid var(--sun);padding:16px}
+.kc h3{font-size:28px}
+.kc .it{font-size:21px;padding:9px 0}
+.kc .note{font-size:17px}
+.kc.lista{border-left-color:var(--lime);opacity:.85}
+.pin{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.pin i{width:20px;height:20px;border-radius:50%;border:3px solid var(--navy)}
+.pin i.f{background:var(--navy)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pad button{min-height:66px;font-size:28px;background:var(--soft);color:var(--navy)}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:10px;margin-top:14px}
+.who-grid button{min-height:84px;background:#fff;color:var(--navy);font-size:21px;font-family:"Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
+.who-grid button span{font-family:Inter,sans-serif;font-size:13px;color:var(--mut);font-weight:500}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:30;font-weight:600;max-width:90vw}
+</style>
+</head>
+<body>
+<div id="app"><div class="login"><div class="box"><h1>Club Nissi Beach</h1><p>Cargando…</p></div></div></div>
+<div id="sheet" hidden></div>
+<script src="config.js" onerror="void 0"></script>
+<script>
+{
+/* =========================================================
+   Club Nissi Beach · Comandas, caja y contabilidad
+   Un solo archivo. Sin config.js funciona en modo vista previa
+   (datos solo en este navegador). Con config.js (window.CNB_FIREBASE)
+   usa Firebase: Firestore con caché offline + Auth.
+   ========================================================= */
+const TZ = 'America/Bogota';
+const $ = s => document.querySelector(s);
+const hoy = () => new Date().toLocaleDateString('en-CA', { timeZone: TZ });
+const diaDe = t => new Date(t).toLocaleDateString('en-CA', { timeZone: TZ });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cop = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n || 0)).toLocaleString('es-CO');
+const usdF = n => 'US$' + (Math.round((n || 0) * 100) / 100).toLocaleString('es-CO');
+const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const hora = t => new Date(t).toLocaleTimeString('es-CO', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+const hace = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'ahora' : m < 60 ? 'hace ' + m + ' min' : 'hace ' + Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+const fechaL = d => new Date(d + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+const mesL = m => new Date(m + '-15T12:00:00').toLocaleDateString('es-CO', { month: 'long', year: 'numeric' });
+const sumD = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toLocaleDateString('en-CA'); };
+const sumM = (m, n) => { const x = new Date(m + '-15T12:00:00'); x.setMonth(x.getMonth() + n); return x.toLocaleDateString('en-CA').slice(0, 7); };
+const norm = s => String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+const numIn = v => parseFloat(String(v || '').replace(/\./g, '').replace(',', '.')) || 0;
+const numDec = v => parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')) || 0;
+
+/* ---------- Carta (tomada de la carta publicada del club) ---------- */
+const CATS = [
+  ['plan', 'Plan incluido'], ['fuertes', 'Fuertes'], ['arroces', 'Arroces y pastas'], ['entradas', 'Entradas'],
+  ['adicionales', 'Adicionales'], ['sin', 'Sin alcohol'], ['con', 'Con alcohol'], ['otros', 'Otros']
+];
+const catL = id => (CATS.find(c => c[0] === id) || [0, id])[1];
+const CARTA = {
+  plan: [['Almuerzo del plan', 0, 'incluido en el Full Day'], ['Cóctel sin alcohol del plan', 0, 'incluido en el Full Day']],
+  fuertes: [['Pescado frito', 55000, 'medallones de sierra o corvina'], ['Mojarra', 55000], ['Filete de pescado', 50000], ['Chicharrón de pescado', 55000], ['Pechuga a la plancha', 45000], ['Churrasco de carne', 55000], ['Róbalo a la plancha', 70000], ['Filete de pescado en salsa de camarones', 75000], ['Mixto de pescado y camarones al coco', 85000], ['Pargo rojo', 90000, 'según tamaño y disponibilidad'], ['Bandeja afro isleña', 199999]],
+  arroces: [['Tumba catre', 90000], ['Arroz marinero', 80000], ['Cazuela de mariscos', 80000], ['Arroz de camarón', 65000], ['Pasta marinera', 65000], ['Pasta con camarones', 65000], ['Pasta boloñesa', 40000], ['Pasta pomodoro', 40000], ['Pasta vegetariana', 30000]],
+  entradas: [['Camarones al ajillo', 65000], ['Camarones apanados', 65000], ['Ceviche mixto / Cóctel mixto', 45000], ['Ceviche de pulpo / Cóctel de pulpo', 40000], ['Ceviche de camarón / Cóctel de camarón', 35000], ['Ceviche de pescado / Cóctel de pescado', 35000], ['Ahogado con patacón', 30000], ['Nuggets de pollo', 30000], ['Salchipapa', 25000], ['Empanada de camarón', 20000], ['Ceviche de mango', 15000], ['Arepa de huevo', 10000], ['Papa a la francesa', 10000]],
+  adicionales: [['Papas fritas', 15000], ['Arroz', 15000], ['Arroz de coco', 18000], ['Ensalada', 15000], ['Patacones', 15000], ['Yuca frita', 15000], ['Tajadas de plátano maduro', 15000], ['Canasta de patacón', 20000, 'con hogao o suero costeño'], ['Aros de cebolla', 18000], ['Porción de aguacate', 15000], ['Extra de queso costeño frito', 15000], ['Salsa extra', 10000, 'suero, hogao, ajo o tártara'], ['Extra de camarones', 28000], ['Bolsa de hielo', 15000]],
+  sin: [['Piña colada sin alcohol', 50000], ['Virgin mojito', 40000], ['Limonada de coco', 40000], ['Limonada cerezada', 30000], ['Sodas micheladas', 25000, 'maracuyá, mango biche o frutos rojos'], ['Agua de coco', 20000], ['Jugos naturales', 15000], ['Agua o gaseosa', 10000]],
+  con: [['Piña colada', 60000], ['Coco loco', 60000], ['Caipiroska', 50000], ['Mojito', 40000], ['Caipiriña', 40000], ['Cuba libre', 35000], ['Cerveza', 12000]]
+};
+function cartaInicial() {
+  const out = {}; let o = 0;
+  for (const [cat, list] of Object.entries(CARTA)) for (const [nombre, precio, desc] of list) {
+    const id = 'm-' + norm(nombre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const barra = cat === 'sin' || cat === 'con' || nombre === 'Bolsa de hielo' || nombre.startsWith('Cóctel');
+    out[id] = { id, nombre, desc: desc || '', precio, cat, destino: barra ? 'barra' : 'cocina', cerveza: nombre === 'Cerveza', incluido: cat === 'plan', activo: true, orden: o++ };
+  }
+  return out;
+}
+const AJUSTES0 = { tasaUsd: 2500, pctGuia: 10, meserosCobran: false, hayBarra: false };
+
+const ROLES = { mesero: 'Mesero', cocina: 'Cocina', caja: 'Caja / encargado', admin: 'Dueña' };
+const COLS = ['menu', 'cuentas', 'pedidos', 'pagos', 'propinas', 'gastos', 'nomina', 'cervezas', 'proveedor', 'retiros', 'cierres', 'inventario', 'users'];
+const GASTO_CATS = ['Compras de cocina', 'Hielo', 'Gas', 'Combustible', 'Transporte', 'Mantenimiento', 'Aseo', 'Otros'];
+const METODOS = { efectivo: 'Efectivo', usd: 'Dólares', datafono: 'Datáfono', transferencia: 'Transferencia' };
+
+/* ---------- Estado ---------- */
+const S = { data: {}, ajustes: { ...AJUSTES0 }, pend: false, listo: false };
+COLS.forEach(c => S.data[c] = {});
+const st = { user: null, view: '', sub: 'resultados', cuentaId: null, filtro: 'abiertas', fecha: hoy(), periodo: 'mes', mes: hoy().slice(0, 7), vistos: new Set(), primeraCarga: true };
+const all = c => Object.values(S.data[c] || {});
+const rol = () => st.user?.rol || '';
+const can = a => {
+  const r = rol();
+  if (r === 'admin') return true;
+  if (a === 'cobrar') return r === 'caja' || (r === 'mesero' && S.ajustes.meserosCobran);
+  if (['guias', 'gastos', 'cierre', 'cervezas', 'reabrir', 'anularTodo'].includes(a)) return r === 'caja';
+  if (a === 'cuentas') return r === 'mesero' || r === 'caja';
+  return false;
+};
+
+/* ---------- Cálculos ---------- */
+const vivos = p => (p.items || []).filter(i => !i.anulado);
+const totPed = p => vivos(p).reduce((a, i) => a + i.precio * i.cant, 0);
+const pedidosDe = cid => all('pedidos').filter(p => p.cuentaId === cid).sort((a, b) => a.en - b.en);
+const pagosDe = cid => all('pagos').filter(p => p.cuentaId === cid && !p.anulado).sort((a, b) => a.en - b.en);
+const planUsado = (cid, itemId) => pedidosDe(cid).reduce((a, p) => a + vivos(p).filter(i => i.itemId === itemId).reduce((b, i) => b + i.cant, 0), 0);
+const consumo = cid => pedidosDe(cid).reduce((a, p) => a + totPed(p), 0);
+const pagado = cid => pagosDe(cid).reduce((a, p) => a + p.montoCop, 0);
+const saldo = cid => consumo(cid) - pagado(cid);
+function guiasDel(dia) {
+  const m = new Map();
+  for (const c of all('cuentas').filter(c => c.dia === dia && c.guia)) {
+    const k = norm(c.guia);
+    if (!m.has(k)) m.set(k, { k, nombre: c.guia, cuentas: [], base: 0, pagado: 0, pagos: [] });
+    const g = m.get(k); g.cuentas.push(c); g.base += consumo(c.id);
+  }
+  for (const p of all('propinas').filter(p => p.dia === dia && !p.anulado)) {
+    const k = norm(p.guia);
+    if (!m.has(k)) m.set(k, { k, nombre: p.guia, cuentas: [], base: 0, pagado: 0, pagos: [] });
+    m.get(k).pagado += p.monto; m.get(k).pagos.push(p);
+  }
+  for (const g of m.values()) { g.propina = Math.round(g.base * (S.ajustes.pctGuia / 100)); g.pendiente = Math.max(0, g.propina - g.pagado); g.abiertas = g.cuentas.filter(c => c.estado === 'abierta').length; }
+  return [...m.values()].sort((a, b) => b.base - a.base);
+}
+function costoCerveza(itemId) {
+  let q = 0, v = 0;
+  for (const e of all('cervezas').filter(e => e.tipo === 'entrada' && e.itemId === itemId && e.costo > 0)) { q += e.cant; v += e.cant * e.costo; }
+  return q ? v / q : 0;
+}
+function cervezasEstado() {
+  return all('menu').filter(m => m.cerveza).sort((a, b) => a.orden - b.orden).map(m => {
+    const ent = all('cervezas').filter(e => e.itemId === m.id);
+    const recibidas = ent.filter(e => e.tipo === 'entrada').reduce((a, e) => a + e.cant, 0);
+    const ajustes = ent.filter(e => e.tipo === 'ajuste').reduce((a, e) => a + e.cant, 0);
+    const vendidas = S.data.inventario[m.id]?.vendidas || 0;
+    return { m, recibidas, ajustes, vendidas, quedan: recibidas + ajustes - vendidas, costo: costoCerveza(m.id) };
+  });
+}
+function proveedorEstado() {
+  const ent = all('cervezas').filter(e => e.tipo === 'entrada');
+  const valor = ent.reduce((a, e) => a + e.cant * (e.costo || 0), 0);
+  const sinCosto = ent.filter(e => !(e.costo > 0)).length;
+  const pag = all('proveedor').filter(p => !p.anulado).reduce((a, p) => a + p.monto, 0);
+  return { valor, pag, debe: valor - pag, sinCosto, ent };
+}
+function resumen(ok /* dia => bool */) {
+  const peds = all('pedidos').filter(p => ok(p.dia));
+  const ventas = peds.reduce((a, p) => a + totPed(p), 0);
+  let costoCerv = 0, cervUn = 0; const plan = {};
+  for (const p of peds) for (const i of vivos(p)) { if (i.cerveza) { costoCerv += i.cant * costoCerveza(i.itemId); cervUn += i.cant; } if (i.incluido) plan[i.nombre] = (plan[i.nombre] || 0) + i.cant; }
+  const propinas = all('propinas').filter(p => ok(p.dia) && !p.anulado).reduce((a, p) => a + p.monto, 0);
+  const gl = all('gastos').filter(g => ok(g.dia) && !g.anulado);
+  const gastos = gl.reduce((a, g) => a + g.monto, 0);
+  const nomina = all('nomina').filter(n => ok(n.dia) && !n.anulado).reduce((a, n) => a + n.monto, 0);
+  const porCat = {}; gl.forEach(g => porCat[g.cat] = (porCat[g.cat] || 0) + g.monto);
+  const planPersonas = all('cuentas').filter(c => ok(c.dia)).reduce((a, c) => a + (c.planPersonas || 0), 0);
+  return { plan, planPersonas, ventas, costoCerv, cervUn, propinas, gastos, nomina, porCat, utilidad: ventas - costoCerv - propinas - gastos - nomina };
+}
+function caja(dia) {
+  const pg = all('pagos').filter(p => p.dia === dia && !p.anulado);
+  const by = { efectivo: 0, usd: 0, datafono: 0, transferencia: 0 }; let usd = 0, vueltos = 0;
+  pg.forEach(p => { by[p.metodo] += p.montoCop; if (p.metodo === 'usd') usd += p.usd || 0; vueltos += p.vueltoCop || 0; });
+  const efRecibido = pg.filter(p => p.metodo === 'efectivo').reduce((a, p) => a + (p.recibidoCop || p.montoCop), 0);
+  const propinas = all('propinas').filter(p => p.dia === dia && !p.anulado).reduce((a, p) => a + p.monto, 0);
+  const gastosEf = all('gastos').filter(g => g.dia === dia && !g.anulado && g.pago === 'caja').reduce((a, g) => a + g.monto, 0);
+  const retiros = all('retiros').filter(r => r.dia === dia && !r.anulado).reduce((a, r) => a + r.monto, 0);
+  const ci = S.data.cierres[dia] || {};
+  const base = ci.base || 0;
+  const esperado = base + efRecibido - vueltos - propinas - gastosEf - retiros;
+  const porPersona = {};
+  const P = n => porPersona[n] || (porPersona[n] = { ventas: 0, cuentas: 0, cobrado: 0 });
+  all('cuentas').filter(c => c.dia === dia).forEach(c => { const x = P(c.mesero); x.cuentas++; x.ventas += consumo(c.id); });
+  pg.forEach(p => P(p.cobradoPor).cobrado += p.montoCop);
+  const ventas = all('pedidos').filter(p => p.dia === dia).reduce((a, p) => a + totPed(p), 0);
+  const abiertas = all('cuentas').filter(c => c.estado === 'abierta');
+  return { by, usd, vueltos, efRecibido, propinas, gastosEf, retiros, base, esperado, ci, porPersona, ventas, total: pg.reduce((a, p) => a + p.montoCop, 0), porCobrar: abiertas.reduce((a, c) => a + Math.max(0, saldo(c.id)), 0), nAbiertas: abiertas.length };
+}
+
+/* ---------- Almacenamiento: modo vista previa (este navegador) ---------- */
+const LS = 'cnb-demo-v3';
+const local = {
+  demo: true, bc: null,
+  async init(h) {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
+    raw = raw || h?.data || null;
+    if (raw && raw.data) { COLS.forEach(c => S.data[c] = raw.data[c] || {}); S.ajustes = { ...AJUSTES0, ...(raw.ajustes || {}) }; }
+    else sembrar();
+    try { this.bc = new BroadcastChannel('cnb-demo'); this.bc.onmessage = () => { this.recargar(); pintar(); }; } catch (e) {}
+    addEventListener('storage', e => { if (e.key === LS) { this.recargar(); pintar(); } });
+    window.claude?.hot?.snapshot?.(() => ({ data: { data: S.data, ajustes: S.ajustes }, u: st.user?.id }));
+    S.listo = true;
+  },
+  recargar() { try { const r = JSON.parse(localStorage.getItem(LS)); if (r) { COLS.forEach(c => S.data[c] = r.data[c] || {}); S.ajustes = { ...AJUSTES0, ...r.ajustes }; } } catch (e) {} },
+  guardar() { try { localStorage.setItem(LS, JSON.stringify({ data: S.data, ajustes: S.ajustes })); } catch (e) {} try { this.bc?.postMessage(1); } catch (e) {} },
+  put(col, doc) { S.data[col][doc.id] = doc; this.guardar(); pintar(); },
+  patch(col, id, f) {
+    const d = S.data[col][id] || (S.data[col][id] = { id });
+    for (const [k, v] of Object.entries(f)) d[k] = v && typeof v === 'object' && '__inc' in v ? (d[k] || 0) + v.__inc : v;
+    this.guardar(); pintar();
+  },
+  ajustar(f) { Object.assign(S.ajustes, f); this.guardar(); pintar(); },
+  async login() { }, async salir() { st.user = null; pintar(); },
+  usuarios() { return DEMO_USERS; },
+  borrarTodo() { COLS.forEach(c => S.data[c] = {}); S.data.menu = cartaInicial(); this.guardar(); pintar(); },
+  ejemplo() { sembrar(); this.guardar(); pintar(); }
+};
+const DEMO_USERS = [
+  { id: 'u-carlos', nombre: 'Carlos', rol: 'mesero' }, { id: 'u-mary', nombre: 'Mary', rol: 'mesero' }, { id: 'u-luis', nombre: 'Luis', rol: 'mesero' },
+  { id: 'u-cocina', nombre: 'Cocina', rol: 'cocina' }, { id: 'u-caja', nombre: 'Encargado', rol: 'caja' }, { id: 'u-angy', nombre: 'Angy', rol: 'admin' }
+];
+
+/* ---------- Almacenamiento: modo real (Firebase) ---------- */
+function firebase(cfg) {
+  const V = '10.12.2', B = 'https://www.gstatic.com/firebasejs/' + V + '/';
+  let A, F, auth, db, app, cfgFull = cfg, unsubs = [], pendientes = {};
+  const dom = cfg.dominioUsuarios || 'club-nissi-beach.app';
+  const fb = {
+    demo: false,
+    async init() {
+      [{ initializeApp: fb.initApp }, A, F] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
+      app = fb.initApp(cfg);
+      auth = A.getAuth(app);
+      await A.setPersistence(auth, A.browserLocalPersistence);
+      db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+      await new Promise(res => A.onAuthStateChanged(auth, async u => {
+        if (fb.creando) return res();
+        if (!u) { st.user = null; fb.parar(); S.listo = true; pintar(); return res(); }
+        const key = 'cnb-perfil-' + u.uid; let perfil = null, snap = null;
+        try { snap = await F.getDoc(F.doc(db, 'users', u.uid)); } catch (e) { snap = null; }
+        if (snap && snap.exists()) { perfil = snap.data(); try { localStorage.setItem(key, JSON.stringify(perfil)); } catch (e) {} }
+        else if (snap && !snap.exists()) { toast('Este usuario no tiene permiso en el club.'); await A.signOut(auth); return res(); }
+        else { try { perfil = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
+        if (!perfil) { S.listo = true; $('#app').innerHTML = '<div class="login"><div class="box"><h1>Club Nissi Beach</h1><p>Sin señal no puedo revisar tu usuario. Ábrela una vez con señal y después funciona sin internet.</p></div></div>'; return res(); }
+        st.user = { id: u.uid, ...perfil };
+        if (perfil.rol !== 'admin' && perfil.usuario) recordarNombre(perfil);
+        fb.escuchar(); S.listo = true; pintar(); res();
+      }));
+    },
+    q(col, w) { return w ? F.query(F.collection(db, col), ...w) : F.collection(db, col); },
+    oir(nombre, ref, alCambio) {
+      unsubs.push(F.onSnapshot(ref, { includeMetadataChanges: true }, snap => {
+        pendientes[nombre] = snap.metadata.hasPendingWrites;
+        S.pend = Object.values(pendientes).some(Boolean);
+        alCambio(snap); pintarPronto();
+      }, err => { console.warn(nombre, err); })) ;
+    },
+    coleccion(col, w) {
+      fb.oir(col, fb.q(col, w), snap => { const o = {}; snap.forEach(d => o[d.id] = { id: d.id, ...d.data() }); S.data[col] = o; });
+    },
+    escuchar() {
+      fb.parar();
+      const r = rol(); const desde = r === 'admin' ? sumM(st.mes, 0) + '-01' : sumD(hoy(), -1);
+      const dia = [F.where('dia', '>=', r === 'admin' ? fb.desde || desde : desde)];
+      fb.oir('ajustes', F.doc(db, 'settings', 'general'), s => { S.ajustes = { ...AJUSTES0, ...(s.data() || {}) }; });
+      fb.coleccion('menu');
+      fb.coleccion('cuentas', dia); fb.coleccion('pedidos', dia);
+      if (r !== 'cocina') fb.coleccion('pagos', dia);
+      if (r === 'caja' || r === 'admin') { ['propinas', 'gastos', 'retiros', 'cierres'].forEach(c => fb.coleccion(c, dia)); fb.coleccion('cervezas'); fb.coleccion('inventario'); }
+      if (r === 'admin') { fb.coleccion('nomina', dia); fb.coleccion('proveedor'); fb.coleccion('users'); }
+    },
+    rango(mes) { const d = mes + '-01'; if (!fb.desde || d < fb.desde) { fb.desde = d; fb.escuchar(); } },
+    parar() { unsubs.forEach(u => u()); unsubs = []; pendientes = {}; },
+    put(col, doc) { const { id, ...rest } = doc; F.setDoc(F.doc(db, col, id), rest).catch(e => toast('No se guardó: ' + e.code)); },
+    patch(col, id, f) {
+      const x = {}; for (const [k, v] of Object.entries(f)) x[k] = v && typeof v === 'object' && '__inc' in v ? F.increment(v.__inc) : v;
+      F.setDoc(F.doc(db, col, id), x, { merge: true }).catch(e => toast('No se guardó: ' + e.code));
+    },
+    ajustar(f) { F.setDoc(F.doc(db, 'settings', 'general'), f, { merge: true }).catch(e => toast('No se guardó: ' + e.code)); },
+    async login(usuario, clave) {
+      const email = usuario.includes('@') ? usuario : norm(usuario).replace(/\s/g, '') + '@' + dom;
+      await A.signInWithEmailAndPassword(auth, email, clave);
+    },
+    async salir() { await A.signOut(auth); },
+    usuarios() { return all('users'); },
+    async primeraVez(clave) {
+      fb.creando = true;
+      try {
+        const c = await A.createUserWithEmailAndPassword(auth, 'angy@' + dom, clave);
+        await F.setDoc(F.doc(db, 'users', c.user.uid), { nombre: 'Angy', usuario: 'angy', rol: 'admin' });
+        await F.setDoc(F.doc(db, 'settings', 'general'), AJUSTES0, { merge: true });
+        st.user = { id: c.user.uid, nombre: 'Angy', usuario: 'angy', rol: 'admin' };
+        try { localStorage.setItem('cnb-perfil-' + c.user.uid, JSON.stringify({ nombre: 'Angy', usuario: 'angy', rol: 'admin' })); } catch (e) {}
+        fb.escuchar(); st.view = 'panel'; st.sub = 'carta'; pintar();
+      } finally { fb.creando = false; }
+    },
+    async crearUsuario(nombre, usuario, clave, r) {
+      const app2 = fb.initApp(cfgFull, 'alta-' + nid());
+      const a2 = A.getAuth(app2);
+      const c = await A.createUserWithEmailAndPassword(a2, norm(usuario).replace(/\s/g, '') + '@' + dom, clave);
+      await F.setDoc(F.doc(db, 'users', c.user.uid), { nombre, usuario: norm(usuario), rol: r });
+      await A.signOut(a2);
+    }
+  };
+  return fb;
+}
+
+let DB = null;
+let pintando = 0;
+const pintarPronto = () => { if (!pintando) pintando = requestAnimationFrame(() => { pintando = 0; pintar(); }); };
+
+/* ---------- Datos de ejemplo para la vista previa ---------- */
+function sembrar() {
+  COLS.forEach(c => S.data[c] = {});
+  S.data.menu = cartaInicial(); S.ajustes = { ...AJUSTES0 };
+  const M = S.data.menu, T = hoy(), ahora = Date.now();
+  const it = (nombre, cant, nota) => { const m = Object.values(M).find(x => x.nombre === nombre); return { itemId: m.id, nombre: m.nombre, precio: m.precio, cant, nota: nota || '', destino: m.destino, cerveza: !!m.cerveza }; };
+  const meseros = DEMO_USERS.filter(u => u.rol === 'mesero');
+  const cuenta = (dia, cliente, guia, mes, min, estado) => { const id = nid(); S.data.cuentas[id] = { id, dia, cliente, guia, mesero: mes.nombre, meseroId: mes.id, en: ahora - min * 60000, estado }; return id; };
+  let n = 0;
+  const pedido = (cid, destino, items, estado, min) => {
+    const c = S.data.cuentas[cid]; const id = nid(); n++;
+    S.data.pedidos[id] = { id, cuentaId: cid, dia: c.dia, cliente: c.cliente, guia: c.guia, mesero: c.mesero, meseroId: c.meseroId, destino, numero: c.mesero.slice(0, 2).toUpperCase() + '-' + n, items, estado, en: ahora - min * 60000 };
+    items.filter(i => i.cerveza).forEach(i => { const inv = S.data.inventario[i.itemId] || (S.data.inventario[i.itemId] = { id: i.itemId, vendidas: 0 }); inv.vendidas += i.cant; });
+  };
+  const pagar = (cid, metodo, por) => { const id = nid(); const c = S.data.cuentas[cid]; const m = consumo(cid) - pagado(cid); const usd = metodo === 'usd' ? Math.ceil(m / 2500) : 0; const rec = metodo === 'usd' ? usd * 2500 : m; S.data.pagos[id] = { id, cuentaId: cid, dia: c.dia, cliente: c.cliente, guia: c.guia, metodo, montoCop: m, usd, tasa: 2500, recibidoCop: rec, vueltoCop: Math.max(0, rec - m), cobradoPor: por, en: c.en + 3 * 3600000 }; };
+  // Días anteriores (para ver el mes)
+  const guiasPas = ['Jorge (lancha Bendición)', 'Kelly (lancha Mar Azul)', 'Ever (lancha El Pirata)'];
+  for (let d = 6; d >= 1; d--) {
+    const dia = sumD(T, -d), base = (ahora - d * 86400000);
+    for (let k = 0; k < 4; k++) {
+      const g = guiasPas[(d + k) % 3], m = meseros[k % 3];
+      const cid = cuenta(dia, ['Familia Pérez', 'Laura y amigos', 'Grupo Medellín', 'Andrés'][k], g, m, (d * 1440) - 60, 'cerrada');
+      S.data.cuentas[cid].en = base;
+      pedido(cid, 'cocina', [it('Pescado frito', 2 + (k % 2)), it('Arroz de coco', 2), it('Patacones', 1)], 'entregada', d * 1440);
+      pedido(cid, 'barra', [it('Cerveza', 3 + d % 3), it('Limonada de coco', 2), it('Coco loco', k % 2)].filter(i => i.cant), 'entregada', d * 1440);
+      Object.values(S.data.pedidos).filter(p => p.cuentaId === cid).forEach(p => p.en = base);
+      pagar(cid, ['efectivo', 'datafono', 'transferencia', 'usd'][(d + k) % 4], k % 2 ? 'Encargado' : m.nombre);
+    }
+    for (const g of guiasDel(dia)) { const id = nid(); S.data.propinas[id] = { id, dia, guia: g.nombre, base: g.base, monto: g.propina, pagadoPor: 'Encargado', en: base + 5 * 3600000 }; }
+    [['Hielo', 'Hielo (6 bolsas)', 60000], ['Combustible', 'Gasolina lancha de compras', 90000]].forEach(([cat, concepto, monto], j) => { if ((d + j) % 2) { const id = nid(); S.data.gastos[id] = { id, dia, cat, concepto, monto, pago: 'caja', registradoPor: 'Encargado', en: base }; } });
+    const ci = { id: dia, base: 200000 }; S.data.cierres[dia] = ci;
+  }
+  // Hoy
+  const c1 = cuenta(T, 'Familia Gómez', 'Jorge (lancha Bendición)', meseros[0], 95, 'abierta');
+  pedido(c1, 'cocina', [it('Mojarra', 2), it('Arroz de coco', 2), it('Patacones', 2, 'bien doraditos')], 'entregada', 80);
+  pedido(c1, 'barra', [it('Cerveza', 4), it('Limonada de coco', 2)], 'entregada', 88);
+  pedido(c1, 'cocina', [it('Ceviche de camarón / Cóctel de camarón', 1)], 'preparando', 9);
+  const c2 = cuenta(T, 'Sandra Ruiz', 'Jorge (lancha Bendición)', meseros[1], 70, 'abierta');
+  pedido(c2, 'cocina', [it('Cazuela de mariscos', 1), it('Pechuga a la plancha', 1, 'sin sal')], 'lista', 25);
+  pedido(c2, 'barra', [it('Piña colada', 2)], 'entregada', 60);
+  const c3 = cuenta(T, 'Grupo Bogotá (8)', 'Kelly (lancha Mar Azul)', meseros[2], 60, 'abierta');
+  pedido(c3, 'cocina', [it('Bandeja afro isleña', 2), it('Pescado frito', 3)], 'nueva', 3);
+  pedido(c3, 'barra', [it('Cerveza', 8), it('Coco loco', 2), it('Agua o gaseosa', 3)], 'nueva', 2);
+  const c4 = cuenta(T, 'Mike (turista)', 'Kelly (lancha Mar Azul)', meseros[0], 120, 'cerrada');
+  pedido(c4, 'cocina', [it('Camarones al ajillo', 1), it('Papas fritas', 1)], 'entregada', 110);
+  pedido(c4, 'barra', [it('Cerveza', 2)], 'entregada', 115);
+  pagar(c4, 'usd', 'Carlos');
+  const c6 = cuenta(T, 'Diana Castro', '', meseros[2], 150, 'cerrada');
+  pedido(c6, 'cocina', [it('Pescado frito', 2), it('Ensalada', 1)], 'entregada', 140);
+  pedido(c6, 'barra', [it('Cerveza', 6), it('Jugos naturales', 1)], 'entregada', 145);
+  pagar(c6, 'efectivo', 'Encargado');
+  { const p = Object.values(S.data.pagos).find(x => x.cuentaId === c6); p.recibidoCop = Math.ceil(p.montoCop / 50000) * 50000; p.vueltoCop = p.recibidoCop - p.montoCop; }
+  const c7 = cuenta(T, 'Familia Herrera (plan)', 'Kelly (lancha Mar Azul)', meseros[0], 50, 'abierta');
+  S.data.cuentas[c7].planPersonas = 4;
+  pedido(c7, 'cocina', [{ ...it('Almuerzo del plan', 3, 'pescado frito'), incluido: true, precio: 0 }, it('Patacones', 1)], 'nueva', 4);
+  pedido(c7, 'barra', [{ ...it('Cóctel sin alcohol del plan', 4), incluido: true, precio: 0 }, it('Cerveza', 2)], 'entregada', 30);
+  const c5 = cuenta(T, 'Paola y Juan', '', meseros[1], 40, 'abierta');
+  pedido(c5, 'barra', [it('Agua de coco', 2), it('Mojito', 1)], 'preparando', 6);
+  [['Hielo', 'Hielo (8 bolsas)', 80000]].forEach(([cat, concepto, monto]) => { const id = nid(); S.data.gastos[id] = { id, dia: T, cat, concepto, monto, pago: 'caja', registradoPor: 'Encargado', en: ahora - 50 * 60000 }; });
+  S.data.cierres[T] = { id: T, base: 200000 };
+  if (!S.ajustes.hayBarra) Object.values(S.data.pedidos).forEach(p => { if (p.destino === 'barra') p.estado = 'entregada'; });
+  // Cervezas y proveedor
+  const cv = Object.values(M).find(m => m.cerveza);
+  [[sumD(T, -7), 240, 3200], [sumD(T, -2), 120, 3200]].forEach(([dia, cant, costo]) => { const id = nid(); S.data.cervezas[id] = { id, tipo: 'entrada', itemId: cv.id, dia, cant, costo, proveedor: 'Distribuidora (ejemplo)', registradoPor: 'Encargado', en: Date.parse(dia + 'T09:00:00') }; });
+  { const id = nid(); S.data.cervezas[id] = { id, tipo: 'ajuste', itemId: cv.id, dia: sumD(T, -3), cant: -2, motivo: 'Rotas', registradoPor: 'Encargado', en: ahora - 3 * 86400000 }; }
+  { const id = nid(); S.data.proveedor[id] = { id, dia: sumD(T, -6), monto: 500000, metodo: 'transferencia', nota: 'Abono', en: ahora - 6 * 86400000 }; }
+  // Nómina
+  [['Carlos', 'Mesero'], ['Mary', 'Mesera'], ['Luis', 'Mesero'], ['Rosa', 'Cocinera'], ['Elkin', 'Cocinero'], ['Dina', 'Lavaplatos']].forEach(([empleado, cargo], j) => {
+    const id = nid(); S.data.nomina[id] = { id, dia: sumD(T, -4), empleado, cargo, periodo: 'Semana', monto: cargo === 'Lavaplatos' ? 350000 : cargo.startsWith('Cocin') ? 500000 : 420000, deCaja: false, en: ahora - 4 * 86400000 };
+  });
+}
+
+/* ---------- Acciones ---------- */
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function abrirSheet(html) { const s = $('#sheet'); s.innerHTML = `<div class="shb" data-a="cerrar"></div><div class="sh" role="dialog">${html}</div>`; s.hidden = false; const f = s.querySelector('input:not([type=hidden]),select'); if (f && !f.dataset.nofocus) setTimeout(() => f.focus(), 50); }
+function cerrarSheet() { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; }
+
+let carrito = {};
+function nuevaCuentaSheet() {
+  const hoyG = [...new Set(all('cuentas').filter(c => c.dia === hoy()).map(c => c.guia).filter(Boolean))];
+  const antes = [...new Set(all('cuentas').map(c => c.guia).filter(Boolean))].filter(g => !hoyG.includes(g)).sort();
+  abrirSheet(`<h2>Cliente nuevo</h2>
+  <form data-f="nuevaCuenta">
+    <label for="nc-cli">Nombre del cliente</label><input id="nc-cli" name="cliente" required autocomplete="off" placeholder="Ej.: Familia Gómez" style="font-size:19px;min-height:56px">
+    <label>¿Con qué guía o lancha llegó?</label>
+    <div class="chips" style="flex-wrap:wrap"><button type="button" class="on" data-a="ncGuia" data-g="">Sin guía</button>${hoyG.map(g => `<button type="button" data-a="ncGuia" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+    <input id="nc-gui" name="guia" list="nc-gl" autocomplete="off" placeholder="O escribe el nombre del guía" data-nofocus="1">
+    <datalist id="nc-gl">${antes.map(g => `<option value="${esc(g)}">`).join('')}</datalist>
+    <label>¿Viene con el plan Full Day?</label>
+    <div class="seg"><button type="button" class="on" data-a="ncPlan" data-v="0">No</button><button type="button" data-a="ncPlan" data-v="1">Sí</button></div>
+    <div id="nc-pl" hidden><label for="nc-pp">¿Cuántas personas vienen con el plan?</label><input id="nc-pp" name="personas" inputmode="numeric" autocomplete="off" placeholder="Ej.: 4" style="font-size:19px"></div>
+    <div class="foot"><button class="mega" type="submit">Abrir cuenta y pedir</button></div>
+  </form>`);
+}
+function pedidoSheet(cid) {
+  carrito = {}; pkCatSel = '';
+  const c = S.data.cuentas[cid];
+  const items = all('menu').filter(m => m.activo !== false && (!m.incluido || c.planPersonas > 0)).sort((a, b) => a.orden - b.orden);
+  abrirSheet(`<div class="between"><h2>${esc(c.cliente)}: ¿qué pide?</h2><button class="lnk" data-a="cerrar">Cerrar</button></div>
+  <div class="chips" id="pk-cats" style="margin-top:10px">${CATS.filter(([k]) => items.some(i => i.cat === k)).map(([k, l], j) => `<button class="${j === 0 ? 'on' : ''}" data-a="pkCat" data-c="${k}">${l}</button>`).join('')}<button data-a="pkCat" data-c="">Buscar</button></div>
+  <input id="pk-q" placeholder="Escribe parte del nombre" autocomplete="off" data-nofocus="1" style="margin:0 0 10px;display:none">
+  <div class="tiles" id="pk-list">${items.map(m => `<button type="button" class="tile" data-a="pkMas" data-id="${m.id}" data-cat="${m.cat}" data-s="${esc(norm(m.nombre + ' ' + m.desc))}">${esc(m.nombre)}<small class="num">${m.incluido ? `Incluido · quedan <span data-quedan>${c.planPersonas - planUsado(cid, m.id)}</span> de ${c.planPersonas}` : cop(m.precio)}</small><span class="n" hidden>0</span></button>`).join('')}</div>
+  <div class="sum" id="pk-sum"></div>`);
+  pkCatSel = CATS.find(([k]) => items.some(i => i.cat === k))?.[0] || '';
+  $('#pk-q').addEventListener('input', pkFiltrar);
+  pkFiltrar(); pkResumen(cid);
+}
+let pkCatSel = '';
+function pkFiltrar() {
+  const q = norm($('#pk-q')?.value), buscando = !pkCatSel;
+  $('#pk-q').style.display = buscando ? '' : 'none';
+  document.querySelectorAll('#pk-list .tile').forEach(r => { r.style.display = buscando ? (!q || r.dataset.s.includes(q) ? '' : 'none') : (r.dataset.cat === pkCatSel ? '' : 'none'); });
+}
+function pkPintar(id) {
+  const r = document.querySelector(`#pk-list .tile[data-id="${id}"]`), x = carrito[id];
+  if (r) { const n = r.querySelector('.n'); n.textContent = x?.cant || 0; n.hidden = !x?.cant; r.classList.toggle('has', !!x?.cant);
+    const q = r.querySelector('[data-quedan]'), c = S.data.cuentas[$('#pk-sum')?.dataset.cid]; if (q && c) q.textContent = c.planPersonas - planUsado(c.id, id) - (x?.cant || 0); }
+  pkResumen($('#pk-sum')?.dataset.cid);
+}
+function pkResumen(cid) {
+  const el = $('#pk-sum'); if (!el) return; if (cid) el.dataset.cid = cid;
+  const ls = Object.entries(carrito).filter(([, x]) => x.cant > 0);
+  const n = ls.reduce((a, [, x]) => a + x.cant, 0), t = ls.reduce((a, [k, x]) => a + x.cant * S.data.menu[k].precio, 0);
+  el.innerHTML = ls.length ? `<b>El pedido</b>${ls.map(([k, x]) => `<div class="l"><span><b>${x.cant} ×</b> ${esc(S.data.menu[k].nombre)}${x.nota ? `<div class="note">${esc(x.nota)}</div>` : ''}</span>
+      ${S.data.menu[k].destino === 'cocina' ? `<button type="button" class="sec" data-a="pkNota" data-id="${k}">Nota</button>` : ''}<button type="button" class="del" data-a="pkMenos" data-id="${k}" aria-label="Quitar uno">−</button></div>
+      ${x.editando ? `<input class="ninput" data-id="${k}" value="${esc(x.nota)}" placeholder="Ej.: sin cebolla, bien cocido" autocomplete="off">` : ''}`).join('')}
+    <button class="ok mega" style="margin-top:10px" data-a="pkEnviar" data-cid="${el.dataset.cid}">Enviar (${n}) · ${cop(t)}</button>`
+    : '<p class="mut" style="margin:4px 0">Toca lo que pide el cliente. Cada toque suma uno.</p>';
+  const ni = el.querySelector('.ninput');
+  if (ni) { ni.focus(); ni.addEventListener('input', () => { carrito[ni.dataset.id].nota = ni.value.trim(); }); ni.addEventListener('change', () => { carrito[ni.dataset.id].editando = false; pkResumen(); }); }
+}
+function enviarPedido(cid) {
+  const c = S.data.cuentas[cid]; const grupos = { cocina: [], barra: [] };
+  for (const [k, x] of Object.entries(carrito)) if (x.cant > 0) { const m = S.data.menu[k]; grupos[m.destino].push({ itemId: m.id, nombre: m.nombre, precio: m.incluido ? 0 : m.precio, cant: x.cant, nota: x.nota || '', destino: m.destino, cerveza: !!m.cerveza, incluido: !!m.incluido }); }
+  const yaHoy = all('pedidos').filter(p => p.dia === hoy() && p.meseroId === st.user.id).length;
+  let k = 0;
+  for (const [destino, items] of Object.entries(grupos)) if (items.length) {
+    k++;
+    const directo = destino === 'barra' && !S.ajustes.hayBarra;
+    DB.put('pedidos', { id: nid(), cuentaId: cid, dia: c.dia, cliente: c.cliente, guia: c.guia || '', mesero: st.user.nombre, meseroId: st.user.id, destino, numero: st.user.nombre.slice(0, 2).toUpperCase() + '-' + (yaHoy + k), items, estado: directo ? 'entregada' : 'nueva', en: Date.now() });
+    items.filter(i => i.cerveza).forEach(i => DB.patch('inventario', i.itemId, { vendidas: { __inc: i.cant } }));
+  }
+  cerrarSheet(); toast(grupos.cocina.length ? 'Listo, la cocina ya lo tiene' + (grupos.barra.length && !S.ajustes.hayBarra ? '. Las bebidas quedaron anotadas.' : '') : S.ajustes.hayBarra ? 'Enviado a la barra' : 'Bebidas anotadas en la cuenta');
+}
+function cobrarSheet(cid) {
+  const c = S.data.cuentas[cid], s = saldo(cid), t = S.ajustes.tasaUsd;
+  abrirSheet(`<h2>Cobrar · ${esc(c.cliente)}</h2>
+  <p class="big num" style="margin:8px 0">${cop(s)}</p><p class="mut">Saldo por pagar · en dólares ${usdF(s / t)} a ${cop(t)} por dólar</p>
+  <form data-f="cobrar" data-cid="${cid}">
+    <input type="hidden" name="metodo" id="cb-m" value="efectivo">
+    <div class="seg" style="margin-top:12px">${Object.entries(METODOS).map(([k, l]) => `<button type="button" data-a="cbMetodo" data-m="${k}" class="${k === 'efectivo' ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <label for="cb-v" id="cb-l">Efectivo recibido (pesos)</label><input id="cb-v" name="valor" inputmode="decimal" value="${s}" autocomplete="off">
+    <label for="cb-r">Referencia o nota (opcional)</label><input id="cb-r" name="ref" autocomplete="off" placeholder="Número de comprobante, banco…">
+    <p id="cb-info" class="mut"></p>
+    <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="ok grow" type="submit">Registrar pago</button></div>
+  </form>`);
+  cbInfo();
+  $('#cb-v').addEventListener('input', cbInfo);
+}
+function cbCalc() {
+  const f = document.querySelector('[data-f=cobrar]'); if (!f) return null;
+  const cid = f.dataset.cid, s = saldo(cid), m = $('#cb-m').value, v = m === 'usd' ? numDec($('#cb-v').value) : numIn($('#cb-v').value), t = S.ajustes.tasaUsd;
+  if (m === 'usd') { const eq = Math.round(v * t); return { metodo: m, usd: v, recibidoCop: eq, montoCop: Math.min(eq, s), vueltoCop: Math.max(0, eq - s), s }; }
+  if (m === 'efectivo') return { metodo: m, recibidoCop: v, montoCop: Math.min(v, s), vueltoCop: Math.max(0, v - s), s };
+  return { metodo: m, montoCop: Math.min(v, s), recibidoCop: Math.min(v, s), vueltoCop: 0, s };
+}
+function cbInfo() {
+  const x = cbCalc(); if (!x) return; const i = $('#cb-info');
+  const parts = [];
+  if (x.metodo === 'usd') parts.push(`${usdF(x.usd)} son ${cop(x.recibidoCop)}.`);
+  if (x.vueltoCop > 0) parts.push(`Vuelto para el cliente: <b>${cop(x.vueltoCop)}</b> en pesos.`);
+  if (x.montoCop < x.s) parts.push(`Queda pendiente ${cop(x.s - x.montoCop)}.`);
+  i.innerHTML = parts.join(' ');
+}
+function propinaSheet(k) {
+  const g = guiasDel(hoy()).find(x => x.k === k); if (!g) return;
+  abrirSheet(`<h2>Propina de ${esc(g.nombre)}</h2>
+  <p class="mut">Consumo de su grupo hoy: ${cop(g.base)} · ${S.ajustes.pctGuia}% = ${cop(g.propina)}${g.pagado ? ` · ya se le pagó ${cop(g.pagado)}` : ''}</p>
+  <p class="big num" style="margin:10px 0">${cop(g.pendiente)}</p>
+  ${g.abiertas ? `<p class="note">Todavía hay ${g.abiertas} ${g.abiertas === 1 ? 'cuenta abierta' : 'cuentas abiertas'} de este grupo. Si siguen pidiendo, el ${S.ajustes.pctGuia}% de lo nuevo queda pendiente para después.</p>` : ''}
+  <p class="mut">Se paga en efectivo y sale de la caja del club.</p>
+  <div class="foot row"><button class="sec" data-a="cerrar">Cancelar</button><button class="ok grow" data-a="pagarPropina" data-k="${esc(k)}">Pagar ${cop(g.pendiente)} en efectivo</button></div>`);
+}
+function gastoSheet() {
+  abrirSheet(`<h2>Registrar gasto</h2><form data-f="gasto">
+  <label for="g-c">Qué se compró o pagó</label><input id="g-c" name="concepto" required autocomplete="off" placeholder="Ej.: 10 bolsas de hielo">
+  <label for="g-cat">Tipo de gasto</label><select id="g-cat" name="cat">${GASTO_CATS.map(c => `<option>${c}</option>`).join('')}</select>
+  <label for="g-m">Valor en pesos</label><input id="g-m" name="monto" inputmode="numeric" required autocomplete="off">
+  <label for="g-p">Cómo se pagó</label><select id="g-p" name="pago"><option value="caja">Con efectivo de la caja del club</option><option value="fuera">Por fuera (transferencia u otro, no sale de la caja)</option></select>
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit">Guardar gasto</button></div></form>`);
+}
+function cervezaSheet(tipo) {
+  const cv = all('menu').filter(m => m.cerveza);
+  const adm = rol() === 'admin';
+  abrirSheet(`<h2>${tipo === 'entrada' ? 'Llegaron cervezas' : 'Ajustar inventario'}</h2><form data-f="cerveza" data-t="${tipo}">
+  <label for="cv-i">Cerveza</label><select id="cv-i" name="itemId">${cv.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('')}</select>
+  <label for="cv-n">${tipo === 'entrada' ? 'Cuántas unidades llegaron' : 'Unidades (usa − para restar, ej.: −2)'}</label><input id="cv-n" name="cant" inputmode="numeric" required autocomplete="off">
+  ${tipo === 'entrada' ? `<label for="cv-pr">Proveedor</label><input id="cv-pr" name="proveedor" autocomplete="off" value="${esc(proveedorEstado().ent.at(-1)?.proveedor || '')}">
+  <label for="cv-co">Costo por unidad en pesos${adm ? '' : ' (si no lo sabes, déjalo vacío y Angy lo pone)'}</label><input id="cv-co" name="costo" inputmode="numeric" autocomplete="off" value="${adm ? Math.round(costoCerveza(cv[0]?.id)) || '' : ''}">`
+    : `<label for="cv-mo">Motivo</label><select id="cv-mo" name="motivo"><option>Rotas</option><option>Cortesía</option><option>Conteo físico</option><option>Consumo del personal</option></select>`}
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit">Guardar</button></div></form>`);
+}
+function provPagoSheet() {
+  abrirSheet(`<h2>Pago al proveedor de cerveza</h2><p class="mut">Debes hoy ${cop(proveedorEstado().debe)}.</p><form data-f="provPago">
+  <label for="pp-m">Valor pagado</label><input id="pp-m" name="monto" inputmode="numeric" required autocomplete="off">
+  <label for="pp-me">Cómo</label><select id="pp-me" name="metodo"><option value="transferencia">Transferencia</option><option value="caja">Efectivo de la caja del club</option><option value="otro">Efectivo por fuera de la caja</option></select>
+  <label for="pp-n">Nota</label><input id="pp-n" name="nota" autocomplete="off">
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit">Guardar pago</button></div></form>`);
+}
+function nominaSheet() {
+  const emp = [...new Set(all('nomina').map(n => n.empleado + '|' + n.cargo))];
+  abrirSheet(`<h2>Pago de nómina</h2><form data-f="nomina">
+  <label for="n-e">Persona</label><input id="n-e" name="empleado" required list="n-el" autocomplete="off"><datalist id="n-el">${emp.map(e => `<option value="${esc(e.split('|')[0])}">${esc(e.split('|')[1])}</option>`).join('')}</datalist>
+  <label for="n-c">Cargo</label><input id="n-c" name="cargo" autocomplete="off" placeholder="Mesero, cocinera, lavaplatos…">
+  <label for="n-p">Periodo</label><select id="n-p" name="periodo"><option>Día</option><option>Semana</option><option>Quincena</option><option>Mes</option><option>Bonificación</option></select>
+  <label for="n-m">Valor pagado</label><input id="n-m" name="monto" inputmode="numeric" required autocomplete="off">
+  <label for="n-d">Fecha de pago</label><input id="n-d" name="dia" type="date" value="${hoy()}">
+  <label for="n-k">¿Salió de la caja del club?</label><select id="n-k" name="deCaja"><option value="">No, lo pagué por fuera</option><option value="1">Sí, con efectivo de la caja</option></select>
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit">Guardar</button></div></form>`);
+}
+function conteoSheet(dia) {
+  const k = caja(dia);
+  abrirSheet(`<h2>Cierre de caja</h2><p class="mut">${fechaL(dia)}</p><form data-f="conteo" data-d="${dia}">
+  <label for="ct-b">Base con la que abrió la caja (pesos)</label><input id="ct-b" name="base" inputmode="numeric" value="${k.ci.base || ''}" autocomplete="off">
+  <label for="ct-c">Efectivo contado al cerrar (pesos)</label><input id="ct-c" name="conteo" inputmode="numeric" value="${k.ci.conteo ?? ''}" autocomplete="off">
+  <label for="ct-u">Dólares contados</label><input id="ct-u" name="conteoUsd" inputmode="decimal" value="${k.ci.conteoUsd ?? ''}" autocomplete="off">
+  <label for="ct-n">Nota</label><input id="ct-n" name="nota" value="${esc(k.ci.nota || '')}" autocomplete="off">
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit">Guardar cierre</button></div></form>`);
+}
+function itemSheet(id) {
+  const m = id ? S.data.menu[id] : { nombre: '', desc: '', precio: '', cat: 'fuertes', destino: 'cocina', cerveza: false, incluido: false };
+  abrirSheet(`<h2>${id ? 'Editar' : 'Nuevo'} en la carta</h2><form data-f="item" data-id="${id || ''}">
+  <label for="i-n">Nombre</label><input id="i-n" name="nombre" required value="${esc(m.nombre)}" autocomplete="off">
+  <label for="i-d">Detalle (opcional)</label><input id="i-d" name="desc" value="${esc(m.desc)}" autocomplete="off">
+  <label for="i-p">Precio en pesos</label><input id="i-p" name="precio" inputmode="numeric" required value="${m.precio}" autocomplete="off">
+  <label for="i-c">Sección</label><select id="i-c" name="cat">${CATS.map(([k, l]) => `<option value="${k}" ${k === m.cat ? 'selected' : ''}>${l}</option>`).join('')}</select>
+  <label for="i-de">Lo prepara</label><select id="i-de" name="destino"><option value="cocina" ${m.destino === 'cocina' ? 'selected' : ''}>Cocina</option><option value="barra" ${m.destino === 'barra' ? 'selected' : ''}>Barra</option></select>
+  <label for="i-in">¿Viene incluido en el plan Full Day? (va a $0)</label><select id="i-in" name="incluido"><option value="">No</option><option value="1" ${m.incluido ? 'selected' : ''}>Sí</option></select>
+  <label for="i-cv">¿Es cerveza? (lleva inventario y cuenta de proveedor)</label><select id="i-cv" name="cerveza"><option value="">No</option><option value="1" ${m.cerveza ? 'selected' : ''}>Sí</option></select>
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit">Guardar</button></div></form>`);
+}
+function ajusteSheet(campo) {
+  const L = { tasaUsd: ['Tasa del dólar', 'Pesos por cada dólar'], pctGuia: ['Propina de guías', 'Porcentaje del consumo del grupo'] }[campo];
+  abrirSheet(`<h2>${L[0]}</h2><form data-f="ajuste" data-c="${campo}"><label for="aj-v">${L[1]}</label><input id="aj-v" name="v" inputmode="decimal" value="${S.ajustes[campo]}" autocomplete="off">
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit">Guardar</button></div></form>`);
+}
+function personaSheet() {
+  abrirSheet(`<h2>Agregar persona</h2>${DB.demo ? '<p class="demo">En la vista previa esto no crea usuarios. En la versión real, cada persona entra con su usuario y su clave.</p>' : ''}<form data-f="persona">
+  <label for="pe-n">Nombre</label><input id="pe-n" name="nombre" required autocomplete="off">
+  <label for="pe-u">Usuario para entrar</label><input id="pe-u" name="usuario" required autocomplete="off" placeholder="Ej.: carlos">
+  <label for="pe-r">Qué hace</label><select id="pe-r" name="rol"><option value="mesero">Mesero (cuentas y pedidos)</option><option value="cocina">Cocina (solo comandas)</option><option value="caja">Caja / encargado (cobra, guías, gastos, cervezas)</option></select>
+  <label for="pe-c">Clave de 4 números (la usa para entrar)</label><input id="pe-c" name="clave" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password">
+  <div class="foot row"><button type="button" class="sec" data-a="cerrar">Cancelar</button><button class="grow" type="submit" ${DB.demo ? 'disabled' : ''}>Crear</button></div></form>`);
+}
+
+const clavePin = pin => String(pin) + 'nissi';
+function recordarNombre(u) { try { const l = JSON.parse(localStorage.getItem('cnb-nombres') || '[]').filter(x => x.usuario !== u.usuario); l.unshift({ usuario: u.usuario, nombre: u.nombre, rol: u.rol }); localStorage.setItem('cnb-nombres', JSON.stringify(l.slice(0, 12))); } catch (e) {} }
+function nombresRecordados() { try { return JSON.parse(localStorage.getItem('cnb-nombres') || '[]'); } catch (e) { return []; } }
+let pinBuf = '', pinDe = null;
+function pinSheet(quien) {
+  pinBuf = ''; pinDe = quien;
+  abrirSheet(`<h2 style="text-align:center">Hola, ${esc(quien.nombre)}</h2><p class="mut" style="text-align:center">Escribe tu clave de 4 números${DB.demo ? ' (en la vista previa sirve cualquiera)' : ''}</p>
+  <div class="pin" id="pin-d">${'<i></i>'.repeat(4)}</div>
+  <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-a="pinN" data-n="${n}">${n}</button>`).join('')}<button class="sec" data-a="cerrar" style="font-size:16px">Cancelar</button><button data-a="pinN" data-n="0">0</button><button class="sec" data-a="pinB" style="font-size:16px">Borrar</button></div>`);
+}
+function pinPintar() { document.querySelectorAll('#pin-d i').forEach((i, j) => i.classList.toggle('f', j < pinBuf.length)); }
+async function pinListo() {
+  const q = pinDe, pin = pinBuf; pinBuf = '';
+  if (DB.demo) { cerrarSheet(); st.user = DEMO_USERS.find(u => u.id === q.id); st.view = inicio(); pintar(); return; }
+  try { await DB.login(q.usuario, clavePin(pin)); cerrarSheet(); } catch (e) { pinPintar(); toast('Esa clave no es. Intenta otra vez.'); }
+}
+
+/* ---------- Formularios ---------- */
+const FORMS = {
+  nuevaCuenta(fd) {
+    const id = nid();
+    const personas = $('#nc-pl').hidden ? 0 : parseInt(fd.get('personas'), 10) || 0;
+    if (!$('#nc-pl').hidden && !personas) return toast('Escribe cuántas personas vienen con el plan');
+    DB.put('cuentas', { id, dia: hoy(), cliente: fd.get('cliente').trim(), guia: fd.get('guia').trim(), planPersonas: personas, mesero: st.user.nombre, meseroId: st.user.id, en: Date.now(), estado: 'abierta' });
+    cerrarSheet(); st.view = 'cuenta'; st.cuentaId = id; pintar(); pedidoSheet(id);
+  },
+  cobrar(fd, f) {
+    const x = cbCalc(); const cid = f.dataset.cid, c = S.data.cuentas[cid];
+    if (!(x.montoCop > 0)) return toast('Escribe el valor recibido');
+    DB.put('pagos', { id: nid(), cuentaId: cid, dia: hoy(), cliente: c.cliente, guia: c.guia || '', metodo: x.metodo, montoCop: x.montoCop, usd: x.usd || 0, tasa: S.ajustes.tasaUsd, recibidoCop: x.recibidoCop, vueltoCop: x.vueltoCop, ref: fd.get('ref').trim(), cobradoPor: st.user.nombre, cobradoPorId: st.user.id, en: Date.now() });
+    cerrarSheet();
+    if (x.montoCop >= x.s) { DB.patch('cuentas', cid, { estado: 'cerrada', cerradaEn: Date.now() }); toast(x.vueltoCop ? 'Pagada. Vuelto: ' + cop(x.vueltoCop) : 'Cuenta pagada y cerrada'); }
+    else toast('Pago registrado. Falta ' + cop(x.s - x.montoCop));
+  },
+  gasto(fd) {
+    const monto = numIn(fd.get('monto')); if (!monto) return toast('Escribe el valor');
+    DB.put('gastos', { id: nid(), dia: hoy(), concepto: fd.get('concepto').trim(), cat: fd.get('cat'), monto, pago: fd.get('pago'), registradoPor: st.user.nombre, registradoPorId: st.user.id, en: Date.now() });
+    cerrarSheet(); toast('Gasto guardado');
+  },
+  cerveza(fd, f) {
+    const cant = parseInt(String(fd.get('cant')).replace('−', '-'), 10); if (!cant) return toast('Escribe las unidades');
+    const d = { id: nid(), tipo: f.dataset.t, itemId: fd.get('itemId'), dia: hoy(), cant, registradoPor: st.user.nombre, registradoPorId: st.user.id, en: Date.now() };
+    if (d.tipo === 'entrada') { d.proveedor = fd.get('proveedor').trim(); d.costo = numIn(fd.get('costo')); } else d.motivo = fd.get('motivo');
+    DB.put('cervezas', d); cerrarSheet(); toast('Guardado');
+  },
+  provPago(fd) {
+    const monto = numIn(fd.get('monto')); if (!monto) return;
+    const id = nid(), metodo = fd.get('metodo');
+    DB.put('proveedor', { id, dia: hoy(), monto, metodo, nota: fd.get('nota').trim(), en: Date.now() });
+    if (metodo === 'caja') DB.put('retiros', { id: 'r-' + id, dia: hoy(), monto, concepto: 'Retiro de Angy', en: Date.now() });
+    cerrarSheet(); toast('Pago guardado');
+  },
+  nomina(fd) {
+    const monto = numIn(fd.get('monto')); if (!monto) return;
+    const id = nid(), dia = fd.get('dia') || hoy(), deCaja = !!fd.get('deCaja');
+    DB.put('nomina', { id, dia, empleado: fd.get('empleado').trim(), cargo: fd.get('cargo').trim(), periodo: fd.get('periodo'), monto, deCaja, en: Date.now() });
+    if (deCaja) DB.put('retiros', { id: 'r-' + id, dia, monto, concepto: 'Retiro de Angy', en: Date.now() });
+    cerrarSheet(); toast('Pago de nómina guardado');
+  },
+  conteo(fd, f) {
+    const d = f.dataset.d; const v = k => fd.get(k) === '' ? null : numIn(fd.get(k));
+    DB.put('cierres', { id: d, dia: d, base: v('base') || 0, conteo: v('conteo'), conteoUsd: fd.get('conteoUsd') === '' ? null : numDec(fd.get('conteoUsd')), nota: fd.get('nota').trim(), por: st.user.nombre, en: Date.now() });
+    cerrarSheet(); toast('Cierre guardado');
+  },
+  item(fd, f) {
+    const id = f.dataset.id || 'm-' + nid(); const old = S.data.menu[id] || {};
+    DB.put('menu', { ...old, id, nombre: fd.get('nombre').trim(), desc: fd.get('desc').trim(), precio: numIn(fd.get('precio')), cat: fd.get('incluido') ? 'plan' : fd.get('cat'), destino: fd.get('destino'), cerveza: !!fd.get('cerveza'), incluido: !!fd.get('incluido'), activo: old.activo !== false, orden: old.orden ?? 999 });
+    cerrarSheet(); toast('Carta actualizada');
+  },
+  ajuste(fd, f) { const v = f.dataset.c === 'pctGuia' ? numDec(fd.get('v')) : numIn(fd.get('v')); if (!(v > 0)) return; DB.ajustar({ [f.dataset.c]: v }); cerrarSheet(); toast('Guardado'); },
+  async persona(fd) {
+    try { await DB.crearUsuario(fd.get('nombre').trim(), fd.get('usuario'), clavePin(fd.get('clave')), fd.get('rol')); cerrarSheet(); toast('Persona creada'); }
+    catch (e) { toast('No se pudo crear: ' + (e.code || e.message) + '. Se necesita señal.'); }
+  },
+  async primeraVez(fd) {
+    if (fd.get('c1') !== fd.get('c2')) return toast('Las dos claves no son iguales');
+    try { await DB.primeraVez(fd.get('c1')); cerrarSheet(); toast('¡Listo! Ahora carga la carta.'); }
+    catch (e) { toast(e.code === 'auth/email-already-in-use' ? 'La cuenta de Angy ya existe. Entra con usuario angy.' : 'No se pudo: ' + (e.code || e.message)); }
+  },
+  async login(fd) {
+    try { await DB.login(fd.get('usuario'), fd.get('clave')); } catch (e) { toast('Usuario o clave no coinciden'); }
+  }
+};
+
+/* ---------- Clics ---------- */
+const ACT = {
+  cerrar: cerrarSheet,
+  entrar: b => { const u = DEMO_USERS.find(u => u.id === b.dataset.u); if (u.rol === 'admin') { st.user = u; st.view = inicio(); pintar(); } else pinSheet(u); },
+  entrarNombre: b => { const u = nombresRecordados().find(x => x.usuario === b.dataset.u); if (u) pinSheet(u); },
+  pinN: b => { if (pinBuf.length < 4) pinBuf += b.dataset.n; pinPintar(); if (pinBuf.length === 4) setTimeout(pinListo, 150); },
+  pinB: () => { pinBuf = pinBuf.slice(0, -1); pinPintar(); },
+  ncPlan: b => { document.querySelectorAll('[data-a=ncPlan]').forEach(x => x.classList.toggle('on', x === b)); $('#nc-pl').hidden = b.dataset.v !== '1'; if (b.dataset.v === '1') $('#nc-pp').focus(); },
+  ncGuia: b => { document.querySelectorAll('[data-a=ncGuia]').forEach(x => x.classList.toggle('on', x === b)); $('#nc-gui').value = b.dataset.g; },
+  todas: () => { st.verTodas = !st.verTodas; pintar(); },
+  primeraVez: () => abrirSheet(`<h2>Cuenta de Angy</h2><p class="mut">Esto se hace una sola vez, con señal. Tu usuario va a ser <b>angy</b>. Escoge una clave que solo tú sepas.</p>
+    <form data-f="primeraVez"><label for="pv-1">Tu clave (mínimo 8)</label><input id="pv-1" name="c1" type="password" minlength="8" required autocomplete="new-password">
+    <label for="pv-2">Repite la clave</label><input id="pv-2" name="c2" type="password" minlength="8" required autocomplete="new-password">
+    <div class="foot"><button class="mega" type="submit">Crear mi cuenta</button></div></form>`),
+  cargarCarta: () => { Object.values(cartaInicial()).forEach(m => DB.put('menu', m)); toast('Carta cargada'); },
+  hayBarra: () => DB.ajustar({ hayBarra: !S.ajustes.hayBarra }),
+  salir: () => { cerrarSheet(); st.cuentaId = null; DB.salir(); if (DB.demo) { st.user = null; pintar(); } },
+  ir: b => { st.view = b.dataset.v; st.cuentaId = null; if (b.dataset.s) st.sub = b.dataset.s; scrollTo(0, 0); pintar(); },
+  sub: b => { st.sub = b.dataset.s; pintar(); },
+  filtro: b => { st.filtro = b.dataset.f; pintar(); },
+  cuenta: b => { st.view = 'cuenta'; st.cuentaId = b.dataset.id; scrollTo(0, 0); pintar(); },
+  volver: () => { st.view = rol() === 'admin' ? 'cuentas' : inicio(); st.cuentaId = null; pintar(); },
+  nuevaCuenta: nuevaCuentaSheet,
+  pedido: b => pedidoSheet(b.dataset.id),
+  pkCat: b => { pkCatSel = b.dataset.c; document.querySelectorAll('#pk-cats button').forEach(x => x.classList.toggle('on', x === b)); pkFiltrar(); if (!pkCatSel) $('#pk-q').focus(); },
+  pkMas: b => {
+    const m = S.data.menu[b.dataset.id], x = carrito[b.dataset.id] || (carrito[b.dataset.id] = { cant: 0, nota: '' });
+    if (m.incluido) { const c = S.data.cuentas[$('#pk-sum').dataset.cid]; if (planUsado(c.id, m.id) + x.cant >= c.planPersonas) return toast('Ya se usaron todos los del plan. Lo demás se cobra de la carta.'); }
+    x.cant++; pkPintar(b.dataset.id);
+  },
+  pkMenos: b => { const x = carrito[b.dataset.id]; if (x && x.cant > 0) x.cant--; pkPintar(b.dataset.id); },
+  pkNota: b => { const x = carrito[b.dataset.id]; if (!x) return; x.editando = !x.editando; pkResumen(); },
+  pkEnviar: b => enviarPedido(b.dataset.cid),
+  estado: b => { DB.patch('pedidos', b.dataset.id, { estado: b.dataset.e, ['en_' + b.dataset.e]: Date.now() }); },
+  anular: b => {
+    const p = S.data.pedidos[b.dataset.id]; const i = +b.dataset.i;
+    if (!(p.estado === 'nueva' || can('anularTodo'))) return toast('Ya lo están preparando. Pídele a caja que lo anule.');
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Anular?'; b.classList.add('warn'); setTimeout(() => { if (b.isConnected) { b.dataset.ok = ''; b.textContent = 'Anular'; b.classList.remove('warn'); } }, 3000); return; }
+    const items = p.items.map((x, j) => j === i ? { ...x, anulado: true, anuladoPor: st.user.nombre } : x);
+    DB.patch('pedidos', p.id, { items });
+    if (p.items[i].cerveza) DB.patch('inventario', p.items[i].itemId, { vendidas: { __inc: -p.items[i].cant } });
+  },
+  cobrar: b => cobrarSheet(b.dataset.id),
+  cbMetodo: b => {
+    document.querySelectorAll('[data-a=cbMetodo]').forEach(x => x.classList.toggle('on', x === b));
+    const m = b.dataset.m, f = document.querySelector('[data-f=cobrar]'), s = saldo(f.dataset.cid);
+    $('#cb-m').value = m;
+    $('#cb-l').textContent = { efectivo: 'Efectivo recibido (pesos)', usd: 'Dólares recibidos', datafono: 'Valor pagado con datáfono', transferencia: 'Valor transferido' }[m];
+    $('#cb-v').value = m === 'usd' ? Math.ceil(s / S.ajustes.tasaUsd) : s; cbInfo();
+  },
+  cerrarCuenta: b => { DB.patch('cuentas', b.dataset.id, { estado: 'cerrada', cerradaEn: Date.now() }); toast('Cuenta cerrada'); },
+  reabrir: b => { DB.patch('cuentas', b.dataset.id, { estado: 'abierta' }); },
+  anularPago: b => { if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Anular este pago?'; return; } DB.patch('pagos', b.dataset.id, { anulado: true, anuladoPor: st.user.nombre }); const p = S.data.pagos[b.dataset.id]; if (p) DB.patch('cuentas', p.cuentaId, { estado: 'abierta' }); },
+  propina: b => propinaSheet(b.dataset.k),
+  pagarPropina: b => {
+    const g = guiasDel(hoy()).find(x => x.k === b.dataset.k); if (!g || !g.pendiente) return cerrarSheet();
+    DB.put('propinas', { id: nid(), dia: hoy(), guia: g.nombre, base: g.base, monto: g.pendiente, pagadoPor: st.user.nombre, pagadoPorId: st.user.id, en: Date.now() });
+    cerrarSheet(); toast('Propina pagada: ' + cop(g.pendiente));
+  },
+  gasto: gastoSheet,
+  cerveza: b => cervezaSheet(b.dataset.t),
+  provPago: provPagoSheet,
+  nomina: nominaSheet,
+  conteo: b => conteoSheet(b.dataset.d),
+  dia: b => { st.fecha = sumD(st.fecha, +b.dataset.n); if (st.fecha > hoy()) st.fecha = hoy(); DB.rango?.(st.fecha.slice(0, 7)); pintar(); },
+  mes: b => { st.mes = sumM(st.mes, +b.dataset.n); if (st.mes > hoy().slice(0, 7)) st.mes = hoy().slice(0, 7); DB.rango?.(st.mes); pintar(); },
+  periodo: b => { st.periodo = b.dataset.p; pintar(); },
+  item: b => itemSheet(b.dataset.id),
+  agotado: b => { const m = S.data.menu[b.dataset.id]; DB.patch('menu', m.id, { activo: m.activo === false }); },
+  ajuste: b => ajusteSheet(b.dataset.c),
+  cobranMeseros: () => DB.ajustar({ meserosCobran: !S.ajustes.meserosCobran }),
+  persona: personaSheet,
+  ejemplo: () => DB.ejemplo(),
+  vaciar: b => { if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Toca otra vez para borrar todo'; return; } DB.borrarTodo(); toast('Listo, empiezas en blanco'); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const f = ACT[b.dataset.a]; if (f) { e.preventDefault(); sonidoOk(); f(b); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault();
+  FORMS[f.dataset.f]?.(new FormData(f), f);
+});
+
+/* ---------- Aviso de pedido nuevo en cocina / barra ---------- */
+let actx = null;
+function sonidoOk() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }
+function pitar() { try { if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + .25); } catch (e) {} try { navigator.vibrate?.([200, 100, 200]); } catch (e) {} }
+
+/* ---------- Vistas ---------- */
+const NAV0 = {
+  mesero: [['cuentas', 'Cuentas'], ['barra', 'Barra']],
+  cocina: [['cocina', 'Cocina'], ['barra', 'Barra']],
+  caja: [['cuentas', 'Cuentas'], ['guias', 'Guías'], ['caja', 'Caja'], ['gastos', 'Gastos'], ['cervezas', 'Cervezas']],
+  admin: [['vivo', 'En vivo'], ['cuentas', 'Cuentas'], ['guias', 'Guías'], ['caja', 'Caja'], ['cervezas', 'Cervezas'], ['panel', 'Mi panel']]
+};
+const navDe = r => (NAV0[r] || []).filter(([v]) => v !== 'barra' || S.ajustes.hayBarra || r === 'admin');
+const inicio = () => navDe(rol())[0]?.[0] || 'cuentas';
+
+function pintar() {
+  if (!S.listo) return;
+  const app = $('#app');
+  if (!st.user) { app.innerHTML = vLogin(); return; }
+  if (!st.view) st.view = inicio();
+  const nav = navDe(rol());
+  if (st.view !== 'cuenta' && !nav.some(n => n[0] === st.view)) st.view = inicio();
+  const V = { cuentas: rol() === 'mesero' ? vCuentasSimple : vCuentas, cuenta: rol() === 'mesero' ? vCuentaSimple : vCuenta, cocina: () => vTablero('cocina'), barra: () => vTablero('barra'), guias: vGuias, caja: vCaja, gastos: vGastos, cervezas: vCervezas, vivo: vVivo, panel: vPanel }[st.view] || vCuentas;
+  const y = scrollY;
+  app.innerHTML = `<header class="top"><h1>Club Nissi Beach</h1>
+    <span class="pill">${DB.demo ? '<span class="dot p"></span>Vista previa' : S.pend ? '<span class="dot p"></span>Guardado en el celular, se envía con señal' : '<span class="dot"></span>Todo enviado'}</span>
+    <span class="who">${esc(st.user.nombre)} · ${ROLES[rol()]}</span><button class="lnk" style="color:#fff" data-a="salir">Salir</button></header>
+    <main>${V()}</main>
+    <nav class="nav" ${nav.length < 2 ? 'hidden' : ''}>${nav.map(([v, l]) => `<button data-a="ir" data-v="${v}" class="${st.view === v || (st.view === 'cuenta' && v === 'cuentas') ? 'on' : ''}">${l}</button>`).join('')}</nav>`;
+  scrollTo(0, y);
+  avisos();
+}
+function avisos() {
+  const mio = rol() === 'cocina' || st.view === 'cocina' || st.view === 'barra';
+  const nuevos = all('pedidos').filter(p => p.estado === 'nueva' && !st.vistos.has(p.id));
+  nuevos.forEach(p => st.vistos.add(p.id));
+  if (!st.primeraCarga && mio && nuevos.some(p => p.destino === st.view)) { pitar(); }
+  st.primeraCarga = false;
+}
+
+function vLogin() {
+  if (DB.demo) return `<div class="login"><div class="box"><h1>Club <span class="sun">Nissi</span> Beach</h1>
+    <p>Toca tu nombre para entrar.</p>
+    <p class="demo">Vista previa con datos de ejemplo, guardados solo en este navegador. Abre la página en dos pestañas, una como mesero y otra como cocina, para ver cómo llegan los pedidos.</p>
+    <div class="who-grid">${DEMO_USERS.map(u => `<button data-a="entrar" data-u="${u.id}">${esc(u.nombre)}<span>${ROLES[u.rol]}</span></button>`).join('')}</div>
+    <p class="mut" style="color:#C9D6EE;margin-top:16px">Meseros, cocina y caja entran con una clave de 4 números. "Mi panel" solo se abre con la clave de Angy.</p></div></div>`;
+  const ns = nombresRecordados();
+  return `<div class="login"><div class="box"><h1>Club <span class="sun">Nissi</span> Beach</h1>
+    ${ns.length ? `<p>Toca tu nombre para entrar.</p><div class="who-grid">${ns.map(u => `<button data-a="entrarNombre" data-u="${esc(u.usuario)}">${esc(u.nombre)}<span>${ROLES[u.rol] || ''}</span></button>`).join('')}</div><p style="margin-top:18px">¿Otra persona?</p>` : '<p>Entra con tu usuario y tu clave.</p>'}
+    <form data-f="login" class="card" style="color:var(--ink)"><label for="lg-u">Usuario</label><input id="lg-u" name="usuario" autocomplete="username" required>
+    <label for="lg-c">Clave</label><input id="lg-c" name="clave" type="password" autocomplete="current-password" required>
+    <button type="submit" style="width:100%;margin-top:14px;justify-content:center;background:var(--royal);color:#fff">Entrar</button></form>
+    <p class="mut" style="color:#C9D6EE">La primera vez se necesita señal. Después el celular recuerda la sesión y funciona sin internet.</p>
+    <button class="lnk" style="color:var(--sun);background:none;width:auto" data-a="primeraVez">¿Primera vez? Crear la cuenta de Angy</button></div></div>`;
+}
+function vCuentasSimple() {
+  const ab = all('cuentas').filter(c => c.estado === 'abierta' && (st.verTodas || c.meseroId === st.user.id)).sort((a, b) => b.en - a.en);
+  const listos = all('pedidos').filter(p => p.estado === 'lista' && p.meseroId === st.user.id);
+  return `<button class="mega" data-a="nuevaCuenta" style="margin-bottom:14px">+ Cliente nuevo</button>
+   ${listos.length ? `<div class="listo"><h3>Hay comida lista para llevar</h3>${listos.map(p => `<div class="it"><span><b>${esc(p.cliente)}</b>: ${vivos(p).map(i => i.cant + ' ' + esc(i.nombre)).join(', ')}</span></div><button class="ok" style="width:100%;margin:6px 0 10px" data-a="estado" data-id="${p.id}" data-e="entregada">Ya se la llevé a ${esc(p.cliente)}</button>`).join('')}</div>` : ''}
+   <div class="between"><h2>${st.verTodas ? 'Todas las cuentas' : 'Mis clientes'}</h2><button class="lnk" data-a="todas">${st.verTodas ? 'Ver solo las mías' : 'Ver todas'}</button></div>
+   ${ab.length ? `<div class="tiles" style="margin-top:10px">${ab.map(c => { const ps = pedidosDe(c.id), l = ps.some(p => p.estado === 'lista'), k = ps.some(p => p.estado === 'nueva' || p.estado === 'preparando'); return `<button class="tile cli ${l ? 'has' : ''}" data-a="cuenta" data-id="${c.id}"><b>${esc(c.cliente)}</b><small>${c.planPersonas ? 'Plan · ' : ''}${l ? 'Comida lista' : k ? 'En cocina' : c.guia ? esc(c.guia) : 'Sin guía'}${st.verTodas ? ' · ' + esc(c.mesero) : ''}</small><small class="num">${cop(consumo(c.id))}</small></button>`; }).join('')}</div>` : '<p class="empty">No tienes clientes abiertos. Toca "Cliente nuevo" para empezar.</p>'}`;
+}
+function vCuentaSimple() {
+  const c = S.data.cuentas[st.cuentaId]; if (!c) return '<p class="empty">Esta cuenta no está.</p>';
+  const ps = pedidosDe(c.id), con = consumo(c.id), abierta = c.estado === 'abierta';
+  const listos = ps.filter(p => p.estado === 'lista');
+  const est = p => p.estado === 'lista' ? '<span class="tag g">Listo</span>' : p.estado === 'entregada' ? '<span class="tag">Servido</span>' : '<span class="tag y">En cocina</span>';
+  return `<button class="lnk" data-a="volver" style="font-size:17px">‹ Mis clientes</button>
+  <h1 style="margin:6px 0 2px">${esc(c.cliente)}</h1><p class="mut" style="margin:0 0 14px">${c.guia ? 'Guía: ' + esc(c.guia) : 'Sin guía'}${c.planPersonas ? ` · <b>Plan Full Day, ${c.planPersonas} personas</b>` : ''}</p>
+  ${c.planPersonas ? `<div class="card" style="background:#FFFBD1;border-color:#EADB55">${all('menu').filter(m => m.incluido).map(m => `<div class="it"><span>${esc(m.nombre)}</span><b class="num">${planUsado(c.id, m.id)} de ${c.planPersonas} servidos</b></div>`).join('')}</div>` : ''}
+  ${listos.map(p => `<div class="listo"><h3>Listo para llevar</h3>${vivos(p).map(i => `<div class="it" style="font-size:18px"><span><b>${i.cant} ×</b> ${esc(i.nombre)}</span></div>`).join('')}<button class="ok mega" style="margin-top:8px" data-a="estado" data-id="${p.id}" data-e="entregada">Ya lo llevé</button></div>`).join('')}
+  ${abierta ? `<button class="mega" data-a="pedido" data-id="${c.id}" style="margin-bottom:14px">+ Pedir</button>` : '<p class="tag g">Esta cuenta ya está pagada</p>'}
+  <div class="card"><h3>Lo que ha pedido</h3>
+   ${ps.flatMap(p => p.items.map((i, j) => ({ p, i, j }))).map(({ p, i, j }) => `<div class="it ${i.anulado ? 'x' : ''}" style="font-size:17px"><span><b>${i.cant} ×</b> ${esc(i.nombre)}${i.nota ? `<div class="note">${esc(i.nota)}</div>` : ''}</span><span class="row">${i.anulado ? '<span class="tag r">Quitado</span>' : est(p)}${!i.anulado && abierta && p.estado === 'nueva' && p.destino === 'cocina' ? `<button class="del" style="min-height:36px;padding:4px 10px" data-a="anular" data-id="${p.id}" data-i="${j}">Quitar</button>` : ''}</span></div>`).join('') || '<p class="mut">Todavía no ha pedido nada.</p>'}
+   <div class="it" style="font-size:20px"><b>Total</b><b class="num">${cop(con)}</b></div></div>
+  ${abierta ? (can('cobrar') ? `<button class="ok mega" data-a="cobrar" data-id="${c.id}">Cobrar ${cop(saldo(c.id))}</button>` : '<p class="mut" style="text-align:center">Cuando quiera pagar, el cliente paga en caja.</p>') : ''}`;
+}
+function tarjetaCuenta(c) {
+  const ps = pedidosDe(c.id), con = ps.reduce((a, p) => a + totPed(p), 0), sal = con - pagado(c.id);
+  const listos = ps.filter(p => p.estado === 'lista').length, enC = ps.filter(p => p.estado === 'nueva' || p.estado === 'preparando').length;
+  return `<div class="card" data-a="cuenta" data-id="${c.id}" style="cursor:pointer">
+    <div class="between"><h3>${esc(c.cliente)}</h3><span class="num" style="font-weight:700">${cop(con)}</span></div>
+    <div class="mut">${c.planPersonas ? 'Plan Full Day (' + c.planPersonas + ') · ' : ''}${c.guia ? 'Guía: ' + esc(c.guia) + ' · ' : ''}${esc(c.mesero)} · ${hora(c.en)}</div>
+    <div class="row" style="margin-top:8px">${listos ? `<span class="tag g">${listos} listo${listos > 1 ? 's' : ''} para llevar</span>` : ''}${enC ? `<span class="tag y">${enC} en preparación</span>` : ''}
+    ${c.estado === 'cerrada' ? '<span class="tag">Pagada</span>' : sal > 0 && pagado(c.id) ? `<span class="tag b">Debe ${cop(sal)}</span>` : ''}</div></div>`;
+}
+function vCuentas() {
+  const ab = all('cuentas').filter(c => c.estado === 'abierta').sort((a, b) => b.en - a.en);
+  const ce = all('cuentas').filter(c => c.estado === 'cerrada' && c.dia === hoy()).sort((a, b) => (b.cerradaEn || b.en) - (a.cerradaEn || a.en));
+  const lista = st.filtro === 'abiertas' ? ab : ce;
+  const mias = lista.filter(c => c.meseroId === st.user.id), otras = lista.filter(c => c.meseroId !== st.user.id);
+  const nuevo = can('cuentas') ? `<button data-a="nuevaCuenta">+ Nueva cuenta</button>` : '';
+  return `<div class="sect"><h2>Cuentas</h2>${nuevo}</div>
+   <div class="chips"><button class="${st.filtro === 'abiertas' ? 'on' : ''}" data-a="filtro" data-f="abiertas">Abiertas (${ab.length})</button><button class="${st.filtro === 'cerradas' ? 'on' : ''}" data-a="filtro" data-f="cerradas">Pagadas hoy (${ce.length})</button></div>
+   ${!lista.length ? `<p class="empty">${st.filtro === 'abiertas' ? 'No hay cuentas abiertas.' : 'Todavía no hay cuentas pagadas hoy.'}</p>` : ''}
+   ${mias.length && otras.length ? '<p class="mut">Tus cuentas</p>' : ''}<div class="grid">${mias.map(tarjetaCuenta).join('')}</div>
+   ${mias.length && otras.length ? '<p class="mut">De tus compañeros</p>' : ''}<div class="grid">${otras.map(tarjetaCuenta).join('')}</div>`;
+}
+const EST = { nueva: ['Nueva', 'y'], preparando: ['Preparando', 'b'], lista: ['Lista', 'g'], entregada: ['Entregada', ''] };
+function vCuenta() {
+  const c = S.data.cuentas[st.cuentaId]; if (!c) return '<p class="empty">Esta cuenta no está.</p>';
+  const ps = pedidosDe(c.id), pg = pagosDe(c.id), con = consumo(c.id), pa = pagado(c.id), sal = con - pa;
+  const abierta = c.estado === 'abierta';
+  return `<button class="lnk" data-a="volver">‹ Cuentas</button>
+  <div class="hero"><div class="between"><h2>${esc(c.cliente)}</h2>${abierta ? '<span class="tag y">Abierta</span>' : '<span class="tag g">Pagada</span>'}</div>
+    <p class="mut">${c.guia ? 'Guía o lancha: ' + esc(c.guia) + ' · ' : 'Sin guía · '}atiende ${esc(c.mesero)} · desde ${hora(c.en)}${c.planPersonas ? ` · plan Full Day, ${c.planPersonas} personas` : ''}</p>
+    <div class="row" style="margin-top:10px;gap:22px"><div><div class="mut">Consumo</div><div class="big num">${cop(con)}</div><div class="mut num">${usdF(con / S.ajustes.tasaUsd)}</div></div>
+    <div><div class="mut">Pagado</div><div class="big num">${cop(pa)}</div></div><div><div class="mut">Saldo</div><div class="big num" style="color:var(--sun)">${cop(sal)}</div></div></div></div>
+  <div class="row" style="margin-bottom:14px">${abierta && can('cuentas') ? `<button class="grow" data-a="pedido" data-id="${c.id}">+ Agregar pedido</button>` : ''}
+    ${abierta && can('cobrar') && sal > 0 ? `<button class="ok grow" data-a="cobrar" data-id="${c.id}">Cobrar</button>` : ''}
+    ${abierta && sal <= 0 && con > 0 && can('cobrar') ? `<button class="ok grow" data-a="cerrarCuenta" data-id="${c.id}">Cerrar cuenta</button>` : ''}
+    ${!abierta && can('reabrir') ? `<button class="sec" data-a="reabrir" data-id="${c.id}">Reabrir</button>` : ''}</div>
+  ${!ps.length ? '<p class="empty">Todavía no hay pedidos.</p>' : ''}
+  ${ps.map(p => `<div class="card tk ${p.estado}"><div class="between"><b>${p.destino === 'barra' ? 'Barra' : 'Cocina'} · ${esc(p.numero || '')}</b><span class="tag ${EST[p.estado][1]}">${EST[p.estado][0]}</span></div>
+     <div class="mut">${hora(p.en)} · ${esc(p.mesero)}</div>
+     ${p.items.map((i, j) => `<div class="it ${i.anulado ? 'x' : ''}"><div><b>${i.cant}×</b> ${esc(i.nombre)}${i.nota ? `<div class="note">${esc(i.nota)}</div>` : ''}</div><div class="row"><span class="num">${cop(i.precio * i.cant)}</span>${!i.anulado && abierta && (p.estado === 'nueva' || can('anularTodo')) && rol() !== 'cocina' ? `<button class="del" style="min-height:36px;padding:4px 10px" data-a="anular" data-id="${p.id}" data-i="${j}">Anular</button>` : ''}</div></div>`).join('')}
+     ${p.estado === 'lista' && rol() !== 'cocina' ? `<button class="ok" style="margin-top:8px;width:100%" data-a="estado" data-id="${p.id}" data-e="entregada">Ya lo llevé a la mesa</button>` : ''}</div>`).join('')}
+  ${pg.length ? `<div class="sect"><h3>Pagos</h3></div><div class="card">${pg.map(p => `<div class="it"><div>${METODOS[p.metodo]}${p.metodo === 'usd' ? ' · ' + usdF(p.usd) : ''}${p.ref ? ' · ' + esc(p.ref) : ''}<div class="mut">${hora(p.en)} · cobró ${esc(p.cobradoPor)}${p.vueltoCop ? ' · vuelto ' + cop(p.vueltoCop) : ''}</div></div><div class="row"><span class="num">${cop(p.montoCop)}</span>${rol() === 'admin' ? `<button class="del" style="min-height:36px;padding:4px 10px" data-a="anularPago" data-id="${p.id}">Anular</button>` : ''}</div></div>`).join('')}</div>` : ''}`;
+}
+function vTablero(dest) {
+  const ps = all('pedidos').filter(p => p.destino === dest && p.estado !== 'entregada' && vivos(p).length).sort((a, b) => a.en - b.en);
+  const hacer = ps.filter(p => p.estado === 'nueva' || p.estado === 'preparando'), listos = ps.filter(p => p.estado === 'lista');
+  const tarjeta = p => `<div class="card kc ${p.estado === 'lista' ? 'lista' : ''} ${p.estado === 'nueva' && Date.now() - p.en < 60000 ? 'flash' : ''}">
+      <div class="between"><h3>${esc(p.cliente)}</h3><span class="mut">${hace(p.en)}</span></div>
+      <div class="mut" style="font-size:15px">Mesero: ${esc(p.mesero)}</div>
+      ${p.items.map(i => `<div class="it ${i.anulado ? 'x' : ''}"><div><b>${i.cant} ×</b> ${esc(i.nombre)}${i.incluido ? ' <span class="tag y">plan</span>' : ''}${i.anulado ? ' <span class="tag r">Ya no va</span>' : ''}${i.nota ? `<div class="note">${esc(i.nota)}</div>` : ''}</div></div>`).join('')}
+      ${p.estado === 'lista' ? `<p class="mut" style="margin:8px 0 0">Esperando que ${esc(p.mesero)} lo lleve</p>` : `<button class="ok mega" style="margin-top:12px" data-a="estado" data-id="${p.id}" data-e="lista">LISTO</button>`}</div>`;
+  return `<div class="sect"><h2>${dest === 'cocina' ? 'Cocina' : 'Barra'}</h2></div>
+   <div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="colh">Por hacer (${hacer.length})</div>${hacer.map(tarjeta).join('') || '<p class="mut" style="font-size:18px">Nada por hacer.</p>'}</div>
+   <div><div class="colh">Listos (${listos.length})</div>${listos.map(tarjeta).join('') || '<p class="mut">Nada esperando.</p>'}</div></div>`;
+}
+function vGuias() {
+  const gs = guiasDel(hoy());
+  const tot = gs.reduce((a, g) => a + g.pendiente, 0);
+  return `<div class="sect"><h2>Guías de hoy</h2><span class="tag y">Pendiente ${cop(tot)}</span></div>
+  <p class="mut">El ${S.ajustes.pctGuia}% de lo que consume cada grupo. Se le paga al guía en efectivo cuando el grupo se va.</p>
+  ${!gs.length ? '<p class="empty">Hoy no han llegado grupos con guía.</p>' : ''}
+  <div class="grid">${gs.map(g => `<div class="card"><div class="between"><h3>${esc(g.nombre)}</h3>${g.pendiente ? `<span class="tag y">Debe ${cop(g.pendiente)}</span>` : '<span class="tag g">Pagado</span>'}</div>
+   <div class="mut">${g.cuentas.length} ${g.cuentas.length === 1 ? 'cuenta' : 'cuentas'} · ${g.abiertas} abiertas · consumo ${cop(g.base)}</div>
+   ${g.cuentas.map(c => `<div class="it"><span>${esc(c.cliente)} ${c.estado === 'abierta' ? '<span class="tag y">abierta</span>' : ''}</span><span class="num">${cop(consumo(c.id))}</span></div>`).join('')}
+   <div class="it"><b>Propina (${S.ajustes.pctGuia}%)</b><b class="num">${cop(g.propina)}</b></div>
+   ${g.pagos.map(p => `<div class="it mut"><span>Pagado ${hora(p.en)} por ${esc(p.pagadoPor)}</span><span class="num">−${cop(p.monto)}</span></div>`).join('')}
+   ${g.pendiente && can('guias') ? `<button class="ok" style="width:100%;margin-top:10px" data-a="propina" data-k="${esc(g.k)}">El grupo se va: pagar ${cop(g.pendiente)}</button>` : ''}</div>`).join('')}</div>`;
+}
+function navDia() { return `<div class="row"><button class="sec" data-a="dia" data-n="-1" aria-label="Día anterior">‹</button><b style="text-transform:capitalize">${st.fecha === hoy() ? 'Hoy' : fechaL(st.fecha)}</b><button class="sec" data-a="dia" data-n="1" aria-label="Día siguiente" ${st.fecha >= hoy() ? 'disabled' : ''}>›</button></div>`; }
+function vCaja() {
+  if (rol() !== 'admin') st.fecha = hoy();
+  const d = st.fecha, k = caja(d);
+  const dif = k.ci.conteo != null ? k.ci.conteo - k.esperado : null;
+  const pp = Object.entries(k.porPersona).sort((a, b) => b[1].ventas - a[1].ventas);
+  return `<div class="sect"><h2>Caja del día</h2>${rol() === 'admin' ? navDia() : ''}</div>
+  <div class="kpis"><div class="kpi hi"><div class="mut">Ventas del día</div><div class="big num">${cop(k.ventas)}</div></div>
+   <div class="kpi"><div class="mut">Cobrado</div><div class="big num">${cop(k.total)}</div></div>
+   <div class="kpi"><div class="mut">Por cobrar (${k.nAbiertas} abiertas)</div><div class="big num">${cop(k.porCobrar)}</div></div></div>
+  <div class="grid">
+   <div class="card"><h3>Cobrado por forma de pago</h3>
+    ${Object.entries(METODOS).map(([m, l]) => `<div class="it"><span>${l}${m === 'usd' ? ` <span class="mut">(${usdF(k.usd)})</span>` : ''}</span><b class="num">${cop(k.by[m])}</b></div>`).join('')}</div>
+   <div class="card"><h3>Efectivo en pesos</h3>
+    <div class="it"><span>Base de la caja</span><span class="num">${cop(k.base)}</span></div>
+    <div class="it"><span>Efectivo recibido</span><span class="num">+${cop(k.efRecibido)}</span></div>
+    <div class="it"><span>Vueltos entregados</span><span class="num">−${cop(k.vueltos)}</span></div>
+    <div class="it"><span>Propinas de guías</span><span class="num">−${cop(k.propinas)}</span></div>
+    <div class="it"><span>Gastos pagados de la caja</span><span class="num">−${cop(k.gastosEf)}</span></div>
+    ${k.retiros ? `<div class="it"><span>Retiros de Angy</span><span class="num">−${cop(k.retiros)}</span></div>` : ''}
+    <div class="it"><b>Debe haber</b><b class="num">${cop(k.esperado)}</b></div>
+    ${dif != null ? `<div class="it"><span>Contado</span><span class="num">${cop(k.ci.conteo)}</span></div><div class="it"><b>${dif === 0 ? 'Cuadra' : dif > 0 ? 'Sobra' : 'Falta'}</b><b class="num" style="color:${dif < 0 ? 'var(--red)' : 'inherit'}">${cop(Math.abs(dif))}</b></div>` : ''}
+    ${can('cierre') ? `<button class="sec" style="width:100%;margin-top:10px" data-a="conteo" data-d="${d}">${k.ci.conteo != null ? 'Cambiar cierre' : 'Base y conteo de cierre'}</button>` : ''}</div>
+   <div class="card"><h3>Caja de dólares</h3><div class="it"><span>Dólares recibidos</span><b class="num">${usdF(k.usd)}</b></div>
+    <div class="it mut"><span>A ${cop(S.ajustes.tasaUsd)} por dólar</span><span class="num">${cop(k.by.usd)}</span></div>
+    ${k.ci.conteoUsd != null ? `<div class="it"><span>Contado</span><span class="num">${usdF(k.ci.conteoUsd)}</span></div><div class="it"><b>${k.ci.conteoUsd - k.usd === 0 ? 'Cuadra' : k.ci.conteoUsd > k.usd ? 'Sobra' : 'Falta'}</b><b class="num">${usdF(Math.abs(k.ci.conteoUsd - k.usd))}</b></div>` : ''}</div>
+   <div class="card"><h3>Por mesero</h3><table><thead><tr><th>Quién</th><th class="r">Vendió</th><th class="r">Cobró</th></tr></thead><tbody>
+    ${pp.map(([n, x]) => `<tr><td>${esc(n)}<div class="mut">${x.cuentas} cuentas</div></td><td class="r num">${cop(x.ventas)}</td><td class="r num">${cop(x.cobrado)}</td></tr>`).join('') || '<tr><td colspan="3" class="mut">Sin movimiento</td></tr>'}</tbody></table></div>
+  </div>`;
+}
+function listaGastos(lista) {
+  return lista.length ? `<div class="card">${lista.map(g => `<div class="it"><div>${esc(g.concepto)}<div class="mut">${esc(g.cat)} · ${g.pago === 'caja' ? 'de la caja' : 'por fuera'} · ${esc(g.registradoPor)} · ${g.dia === hoy() ? hora(g.en) : fechaL(g.dia)}</div></div><span class="num">${cop(g.monto)}</span></div>`).join('')}</div>` : '<p class="empty">Sin gastos registrados.</p>';
+}
+function vGastos() {
+  const l = all('gastos').filter(g => g.dia === hoy() && !g.anulado && (rol() === 'admin' || g.registradoPorId === st.user.id || DB.demo)).sort((a, b) => b.en - a.en);
+  return `<div class="sect"><h2>Gastos de hoy</h2><button data-a="gasto">+ Registrar gasto</button></div>
+  <p class="mut">Compras, hielo, gas, combustible y todo lo que se pague en el club. La nómina la lleva Angy aparte.</p>${listaGastos(l)}`;
+}
+function vCervezas() {
+  const es = cervezasEstado(), pv = proveedorEstado(), adm = rol() === 'admin';
+  return `<div class="sect"><h2>Cervezas</h2><div class="row"><button data-a="cerveza" data-t="entrada">+ Llegaron cervezas</button><button class="sec" data-a="cerveza" data-t="ajuste">Ajuste</button></div></div>
+  <div class="grid">${es.map(x => `<div class="card"><div class="between"><h3>${esc(x.m.nombre)}</h3><span class="big num" style="font-size:30px">${x.quedan}</span></div><p class="mut" style="margin:0 0 6px">quedan en el club</p>
+    <div class="it"><span>Recibidas</span><span class="num">${x.recibidas}</span></div><div class="it"><span>Vendidas</span><span class="num">${x.vendidas}</span></div><div class="it"><span>Ajustes (rotas, cortesías)</span><span class="num">${x.ajustes}</span></div>
+    ${adm ? `<div class="it"><span>Costo promedio</span><span class="num">${x.costo ? cop(x.costo) : 'falta'}</span></div><div class="it"><span>Ganancia por unidad</span><span class="num">${x.costo ? cop(x.m.precio - x.costo) : '—'}</span></div>` : ''}</div>`).join('') || '<p class="empty">No hay cervezas en la carta. Márcalas en Mi panel › Carta.</p>'}
+  ${adm ? `<div class="card"><div class="between"><h3>Proveedor</h3><button class="sec" data-a="provPago">Registrar pago</button></div>
+    <div class="it"><span>Cervezas recibidas (valor)</span><span class="num">${cop(pv.valor)}</span></div><div class="it"><span>Pagado</span><span class="num">−${cop(pv.pag)}</span></div>
+    <div class="it"><b>Le debes</b><b class="num">${cop(pv.debe)}</b></div>${pv.sinCosto ? `<p class="note">${pv.sinCosto} ${pv.sinCosto === 1 ? 'entrega no tiene' : 'entregas no tienen'} costo. Ponlo para que la deuda quede bien.</p>` : ''}</div>` : ''}</div>
+  <div class="sect"><h3>Movimientos</h3></div><div class="card">${all('cervezas').sort((a, b) => b.en - a.en).slice(0, 30).map(e => `<div class="it"><div>${e.tipo === 'entrada' ? 'Llegaron' : esc(e.motivo)} · ${esc(S.data.menu[e.itemId]?.nombre || '')}<div class="mut">${fechaL(e.dia)} · ${esc(e.registradoPor)}${e.proveedor ? ' · ' + esc(e.proveedor) : ''}${adm && e.tipo === 'entrada' ? ' · ' + (e.costo ? cop(e.costo) + ' c/u' : 'sin costo') : ''}</div></div><b class="num">${e.cant > 0 ? '+' : ''}${e.cant}</b></div>`).join('') || '<p class="mut">Sin movimientos.</p>'}</div>`;
+}
+function vVivo() {
+  const d = hoy(), k = caja(d), r = resumen(x => x === d);
+  const enC = all('pedidos').filter(p => p.estado === 'nueva' || p.estado === 'preparando');
+  const gs = guiasDel(d), pend = gs.reduce((a, g) => a + g.pendiente, 0);
+  const ab = all('cuentas').filter(c => c.estado === 'abierta').sort((a, b) => saldo(b.id) - saldo(a.id));
+  const ult = all('pedidos').sort((a, b) => b.en - a.en)[0];
+  return `<div class="hero"><p class="mut" style="margin:0">Consumo de hoy en el club</p><div class="big num" style="font-size:52px">${cop(k.ventas)}</div>
+   <p class="mut">${usdF(k.ventas / S.ajustes.tasaUsd)} · cobrado ${cop(k.total)} · por cobrar ${cop(k.porCobrar)}${ult ? ' · último pedido ' + hace(ult.en) : ''}</p></div>
+  <div class="kpis"><div class="kpi"><div class="mut">Cuentas abiertas</div><div class="big num">${ab.length}</div></div>
+   <div class="kpi"><div class="mut">Pedidos en preparación</div><div class="big num">${enC.length}</div></div>
+   <div class="kpi"><div class="mut">Propinas guías por pagar</div><div class="big num">${cop(pend)}</div></div>
+   <div class="kpi"><div class="mut">Utilidad de hoy</div><div class="big num">${cop(r.utilidad)}</div></div></div>
+  ${DB.demo ? '' : `<p class="mut">Lo que ves es lo que ya llegó de los celulares del club. Si allá no hay señal, se actualiza cuando la tengan.</p>`}
+  <div class="sect"><h3>Cuentas abiertas</h3></div>
+  <div class="grid">${ab.map(tarjetaCuenta).join('') || '<p class="empty">No hay cuentas abiertas.</p>'}</div>`;
+}
+function vPanel() {
+  const subs = [['resultados', 'Resultados'], ['gastos', 'Gastos'], ['nomina', 'Nómina'], ['carta', 'Carta y precios'], ['ajustes', 'Ajustes']];
+  const S2 = { resultados: pResultados, gastos: pGastos, nomina: pNomina, carta: pCarta, ajustes: pAjustes }[st.sub] || pResultados;
+  return `<div class="sect"><h2>Mi panel</h2></div><div class="chips">${subs.map(([k, l]) => `<button class="${st.sub === k ? 'on' : ''}" data-a="sub" data-s="${k}">${l}</button>`).join('')}</div>${S2()}`;
+}
+function pResultados() {
+  const mesSel = st.mes, isMes = st.periodo === 'mes';
+  const ok = isMes ? (x => x && x.startsWith(mesSel)) : (x => x === st.fecha);
+  const r = resumen(ok);
+  const lin = [['Ventas', r.ventas, ''], ['Propinas de guías', -r.propinas, ''], ['Costo de cervezas vendidas', -r.costoCerv, r.cervUn + ' unidades'], ['Gastos del club', -r.gastos, ''], ['Nómina', -r.nomina, '']];
+  let barras = '';
+  if (isMes) {
+    const dias = []; for (let d = mesSel + '-01'; d.startsWith(mesSel) && d <= hoy(); d = sumD(d, 1)) dias.push(d);
+    const rs = dias.map(d => [d, resumen(x => x === d)]).filter(([, x]) => x.ventas || x.gastos || x.nomina);
+    const mx = Math.max(1, ...rs.map(([, x]) => x.ventas));
+    barras = rs.length ? `<div class="card"><h3>Día por día</h3><p class="mut">Barra azul: ventas. Línea verde: lo que quedó.</p><div class="bars">${rs.map(([d, x]) => `<div class="b"><span class="mut">${+d.slice(8)}</span><div class="t"><i style="width:${x.ventas / mx * 100}%"></i><i class="u" style="width:${Math.max(0, x.utilidad) / mx * 100}%"></i></div><span class="num right">${cop(x.ventas)}</span></div>`).join('')}</div></div>` : '';
+  }
+  const cats = Object.entries(r.porCat).sort((a, b) => b[1] - a[1]);
+  return `<div class="row" style="margin-bottom:12px"><div class="seg" style="width:220px"><button class="${isMes ? 'on' : ''}" data-a="periodo" data-p="mes">Mes</button><button class="${!isMes ? 'on' : ''}" data-a="periodo" data-p="dia">Día</button></div>
+   ${isMes ? `<div class="row"><button class="sec" data-a="mes" data-n="-1" aria-label="Mes anterior">‹</button><b style="text-transform:capitalize">${mesL(mesSel)}</b><button class="sec" data-a="mes" data-n="1" aria-label="Mes siguiente" ${mesSel >= hoy().slice(0, 7) ? 'disabled' : ''}>›</button></div>` : navDia()}</div>
+  <div class="hero"><p class="mut" style="margin:0">Lo que quedó ${isMes ? 'en el mes' : 'en el día'}</p><div class="big num" style="font-size:52px;color:${r.utilidad < 0 ? '#FFB3B6' : 'var(--sun)'}">${cop(r.utilidad)}</div>
+   <p class="mut">${r.ventas ? 'Margen ' + Math.round(r.utilidad / r.ventas * 100) + '% de las ventas' : 'Sin ventas'}</p></div>
+  <div class="grid"><div class="card"><h3>Cuenta clara</h3>${lin.map(([l, v, n]) => `<div class="it"><span>${l}${n ? ` <span class="mut">${n}</span>` : ''}</span><span class="num">${v < 0 ? '−' + cop(-v) : cop(v)}</span></div>`).join('')}<div class="it"><b>Utilidad</b><b class="num">${cop(r.utilidad)}</b></div>
+    ${r.cervUn && !r.costoCerv ? '<p class="note">Falta el costo de la cerveza: ponlo en la próxima entrega.</p>' : ''}<p class="mut">Los pagos al proveedor de cerveza no se restan aquí, porque ya cuenta el costo de cada cerveza vendida.</p></div>
+   <div class="card"><h3>Plan Full Day</h3><div class="it"><span>Personas con plan</span><b class="num">${r.planPersonas}</b></div>${Object.entries(r.plan).map(([n, v]) => `<div class="it"><span>${esc(n)} servidos</span><b class="num">${v}</b></div>`).join('')}<p class="mut">Lo del plan ya viene pagado: no suma a ventas ni a la propina del guía.</p></div>
+   <div class="card"><h3>Gastos por tipo</h3>${cats.map(([c, v]) => `<div class="it"><span>${esc(c)}</span><span class="num">${cop(v)}</span></div>`).join('') || '<p class="mut">Sin gastos.</p>'}</div></div>${barras}`;
+}
+function pGastos() {
+  const l = all('gastos').filter(g => g.dia && g.dia.startsWith(st.mes) && !g.anulado).sort((a, b) => b.en - a.en);
+  return `<div class="sect"><h3 style="text-transform:capitalize">Gastos de ${mesL(st.mes)} · ${cop(l.reduce((a, g) => a + g.monto, 0))}</h3><button data-a="gasto">+ Registrar gasto</button></div>${listaGastos(l)}`;
+}
+function pNomina() {
+  const l = all('nomina').filter(n => n.dia && n.dia.startsWith(st.mes) && !n.anulado).sort((a, b) => b.dia.localeCompare(a.dia));
+  return `<div class="sect"><h3 style="text-transform:capitalize">Nómina de ${mesL(st.mes)} · ${cop(l.reduce((a, n) => a + n.monto, 0))}</h3><button data-a="nomina">+ Pago de nómina</button></div>
+  <p class="mut">Solo tú ves esta parte.</p>
+  ${l.length ? `<div class="card">${l.map(n => `<div class="it"><div>${esc(n.empleado)} <span class="mut">${esc(n.cargo)}</span><div class="mut">${esc(n.periodo)} · ${fechaL(n.dia)}${n.deCaja ? ' · de la caja' : ''}</div></div><span class="num">${cop(n.monto)}</span></div>`).join('')}</div>` : '<p class="empty">Sin pagos este mes.</p>'}`;
+}
+function pCarta() {
+  const items = all('menu').sort((a, b) => a.orden - b.orden);
+  if (!items.length) return `<div class="card"><h3>La carta está vacía</h3><p class="mut">Carga la carta del club con los precios de hoy. Después puedes cambiar cualquier precio.</p><button data-a="cargarCarta">Cargar la carta del club</button></div>`;
+  return `<div class="sect"><h3>Carta y precios</h3><button data-a="item">+ Agregar</button></div><p class="mut">Toca un plato para cambiar su precio. "Agotado" lo esconde de los meseros.</p>
+  ${CATS.filter(([k]) => items.some(i => i.cat === k)).map(([k, l]) => `<div class="card"><h3>${l}</h3>${items.filter(i => i.cat === k).map(m => `<div class="it"><div data-a="item" data-id="${m.id}" style="cursor:pointer;flex:1">${esc(m.nombre)} ${m.cerveza ? '<span class="tag b">cerveza</span>' : ''} ${m.activo === false ? '<span class="tag r">agotado</span>' : ''}<div class="mut num">${cop(m.precio)} · ${m.destino}</div></div><button class="sec" style="min-height:38px;padding:4px 12px" data-a="agotado" data-id="${m.id}">${m.activo === false ? 'Hay' : 'Agotado'}</button></div>`).join('')}</div>`).join('')}`;
+}
+function pAjustes() {
+  const us = DB.usuarios();
+  return `<div class="grid"><div class="card"><h3>Dinero</h3>
+   <div class="it"><span>Tasa del dólar</span><button class="lnk" data-a="ajuste" data-c="tasaUsd">${cop(S.ajustes.tasaUsd)}</button></div>
+   <div class="it"><span>Propina de guías</span><button class="lnk" data-a="ajuste" data-c="pctGuia">${S.ajustes.pctGuia}%</button></div>
+   <div class="it"><span>¿Los meseros pueden cobrar?</span><button class="lnk" data-a="cobranMeseros">${S.ajustes.meserosCobran ? 'Sí' : 'No, solo caja'}</button></div>
+   <div class="it"><span>¿Alguien prepara bebidas en una barra?</span><button class="lnk" data-a="hayBarra">${S.ajustes.hayBarra ? 'Sí, tiene su pantalla' : 'No, el mesero las sirve'}</button></div></div>
+  <div class="card"><div class="between"><h3>Personal</h3><button class="sec" data-a="persona">+ Agregar</button></div>
+   ${us.map(u => `<div class="it"><span>${esc(u.nombre)}</span><span class="mut">${ROLES[u.rol] || u.rol}</span></div>`).join('')}</div>
+  ${DB.demo ? `<div class="card"><h3>Vista previa</h3><p class="mut">Los datos de ejemplo te dejan probar todo. Puedes empezar en blanco o volver a cargarlos.</p><div class="row"><button class="sec" data-a="ejemplo">Cargar ejemplo otra vez</button><button class="del" data-a="vaciar">Empezar en blanco</button></div></div>` : ''}</div>`;
+}
+
+/* ---------- Arranque ---------- */
+async function start(h) {
+  const cfg = window.CNB_FIREBASE;
+  if (document.documentElement.dataset.modo === 'real' && !(cfg && cfg.apiKey && cfg.projectId)) {
+    $('#app').innerHTML = '<div class="login"><div class="box"><h1>Club Nissi Beach</h1><p>Falta pegar la configuración de Firebase en el archivo config.js. Cuando esté, vuelve a abrir esta página.</p></div></div>'; return;
+  }
+  DB = cfg ? firebase(cfg) : local;
+  try { await DB.init(h); } catch (e) { console.error(e); $('#app').innerHTML = `<div class="login"><div class="box"><h1>Club Nissi Beach</h1><p>No pude abrir la app: ${esc(e.message)}. Si es la primera vez, ábrela con señal.</p></div></div>`; return; }
+  if (DB.demo && h?.u) st.user = DEMO_USERS.find(u => u.id === h.u) || null;
+  pintar();
+  setInterval(() => { if (st.user && ['cocina', 'barra', 'vivo'].includes(st.view) && $('#sheet').hidden) pintar(); }, 30000);
+  if (!DB.demo && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
