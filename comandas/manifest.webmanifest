@@ -1,0 +1,13 @@
+{
+  "name": "Club Nissi Beach · Comandas y caja",
+  "short_name": "Nissi Beach",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06235D",
+  "theme_color": "#06235D",
+  "lang": "es-CO",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
