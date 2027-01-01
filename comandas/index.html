@@ -1094,8 +1094,20 @@ function pAjustes() {
 }
 
 /* ---------- Arranque ---------- */
+// Lee config.js como texto, para que sirva aunque se pegue el bloque completo que da Firebase.
+async function leerConfig() {
+  try {
+    const t = await (await fetch('config.js', { cache: 'no-store' })).text();
+    for (const bloque of t.match(/\{[^{}]*\}/g) || []) {
+      const o = {}; for (const m of bloque.matchAll(/(\w+)\s*:\s*["']([^"']*)["']/g)) o[m[1]] = m[2];
+      if (o.apiKey && o.projectId) return o;
+    }
+  } catch (e) {}
+  return null;
+}
 async function start(h) {
-  const cfg = window.CNB_FIREBASE;
+  let cfg = window.CNB_FIREBASE;
+  if (document.documentElement.dataset.modo === 'real' && !(cfg && cfg.apiKey && cfg.projectId)) cfg = await leerConfig();
   if (document.documentElement.dataset.modo === 'real' && !(cfg && cfg.apiKey && cfg.projectId)) {
     $('#app').innerHTML = '<div class="login"><div class="box"><h1>Club Nissi Beach</h1><p>Falta pegar la configuración de Firebase en el archivo config.js. Cuando esté, vuelve a abrir esta página.</p></div></div>'; return;
   }

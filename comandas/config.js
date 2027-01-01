@@ -1,6 +1,7 @@
 // Configuración de Firebase del Club Nissi Beach.
-// En Firebase: Configuración del proyecto > Tus apps > elige "Config" y copia el bloque
-// que empieza con "const firebaseConfig = {". Pégalo en lugar del bloque de abajo.
+// Borra todo lo que hay en este archivo y pega aquí el bloque que te da Firebase
+// (Configuración del proyecto > Tus apps > botón de copiar). Puede ir completo,
+// con las líneas de "import" incluidas: la app busca sola lo que necesita.
 const firebaseConfig = {
   apiKey: "",
   authDomain: "",
@@ -9,6 +10,3 @@ const firebaseConfig = {
   messagingSenderId: "",
   appId: ""
 };
-
-// No borres esta línea.
-window.CNB_FIREBASE = firebaseConfig;
